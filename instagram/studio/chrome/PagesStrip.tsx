@@ -4,7 +4,7 @@ import { SortableContext, useSortable, horizontalListSortingStrategy } from '@dn
 import { CSS } from '@dnd-kit/utilities';
 import { useEditor } from '../store/editor';
 import { PageThumb } from '../canvas/ElementView';
-import type { Page } from '../model/types';
+import type { Format, Page } from '../model/types';
 import { IconButton } from '../ui/controls';
 import { Icon } from '../ui/Icon';
 
@@ -33,7 +33,7 @@ export function PagesStrip() {
       </DndContext>
       <button type="button" className="add-page" onClick={() => st.addPage()} title="Ajouter une page vide"><Icon name="plus" size={22} /></button>
       </div>
-      <IconButton icon="safe" label="Zone visible sur la grille du profil" active={showSafe} onClick={st.toggleSafe} size={18} />
+      <IconButton icon="safe" label={format === 'flyer' ? 'Marge de sécurité pour l’impression' : 'Zone visible sur la grille du profil'} active={showSafe} onClick={st.toggleSafe} size={18} />
       <div className="zoom">
         <IconButton icon="minus" label="Dézoomer" onClick={() => st.setZoom(Math.max(0.1, (zoom || fitZoom()) - 0.1))} size={16} />
         <button type="button" className="zoom-v" onClick={() => st.setZoom(0)} title="Ajuster à l’écran">{zoom ? `${Math.round(zoom * 100)} %` : 'Ajusté'}</button>
@@ -43,7 +43,7 @@ export function PagesStrip() {
   );
 }
 
-function PageItem({ page, index, active, format, single }: { page: Page; index: number; active: boolean; format: 'post' | 'story' | 'square'; single: boolean }) {
+function PageItem({ page, index, active, format, single }: { page: Page; index: number; active: boolean; format: Format; single: boolean }) {
   const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id: page.id });
   const st = useEditor.getState();
   return (

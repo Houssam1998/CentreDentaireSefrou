@@ -1,6 +1,6 @@
 # Instagram & TikTok — Centre Dentaire Sefrou
 
-Le **Studio** permet de créer librement, comme dans Canva, les publications de **@centredentairesefrou** (Instagram) et **@centre.dentaire.sefrou** (TikTok). Il garde la charte « Lumière & lignes d'or », les 13 modèles et les 18 publications déjà rédigées. Ce dossier contient aussi l'outro animé des reels.
+Le **Studio** permet de créer librement, comme dans Canva, les publications de **@centredentairesefrou** (Instagram) et **@centre.dentaire.sefrou** (TikTok). Il garde la charte « Lumière & lignes d'or », les 15 modèles (dont 2 flyers à imprimer) et les 18 publications déjà rédigées. Ce dossier contient aussi l'outro animé des reels.
 
 ## Ouvrir le Studio
 
@@ -34,6 +34,14 @@ Une page créée ainsi se souvient de son modèle. Quand rien n'est sélectionn�
 
 Les textes des occasions sont dans `templates/occasions.js`. **Les textes arabes et darija sont à relire par le Dr El Omari.**
 
+### Flyers à imprimer (A5 / A4)
+
+Dans **Mes créations**, cliquez sur **« Flyer A5 / A4 »**, puis choisissez dans « Imprimés » :
+- **Flyer du cabinet** : le prototype d'origine du docteur (losanges, brun et sable), complété ;
+- **Flyer « Lumière & lignes d'or »** : la version dans la charte, avec la photo du docteur.
+
+Tout est modifiable. Le PNG téléchargé mesure 2480 × 3508 px (A4 en 300 ppp, donc aussi un A5). Le bouton ▣ en bas affiche une marge de sécurité de 5 mm. Le fichier n'a pas de **fond perdu** : si l'imprimeur en demande un, il faut l'ajouter. Le QR code mène à la page Dentisto : testez-le sur une épreuve papier. Avant impression : relecture des textes (surtout l'arabe) par le Dr El Omari, et accord de l'Ordre pour la distribution.
+
 ### Assistant IA (Claude)
 
 Panneau **« Assistant IA »** (dernière icône à gauche). Demandez en français ce que vous voulez, par exemple :
@@ -57,7 +65,7 @@ L'assistant fonctionne dans le Studio en ligne et en local avec `npm run ig:clou
 - **Pages** (en bas) : ajouter, dupliquer, réordonner en glissant. C'est ainsi qu'on fait un carrousel.
 - **Calques** : ordre des éléments, masquer, verrouiller.
 - **Inspecteur** (à droite) : position exacte, alignement, police, couleurs, forme du cadre photo, halo lumineux…
-- **Format** : publication 4:5, story/reel 9:16 ou carré. Le bouton ▣ en bas affiche la zone visible sur la grille du profil.
+- **Format** : publication 4:5, story/reel 9:16, carré ou flyer A5 / A4. Le bouton ▣ en bas affiche la zone visible sur la grille du profil.
 - **Légende** : texte FR + darija et hashtags, avec un bouton pour tout copier.
 - **Enregistrer comme modèle** (inspecteur, quand rien n'est sélectionné) : la page rejoint « Mes modèles ».
 
@@ -162,7 +170,8 @@ studio/
   panels/     panneaux de gauche (Modèles, Éléments, Texte, Photos, Marque, Calques, Assistant IA)
   chrome/     barre du haut, barre contextuelle, inspecteur, pages, fenêtres, publication guidée (NewPostWizard)
   export/     PNG, ZIP, fichier projet, vérifications
-templates/    les 13 modèles (HTML) — sources de l'importateur et de npm run ig:render ; occasions.js = fêtes et textes
+templates/    les 15 modèles (HTML) — sources de l'importateur et de npm run ig:render ; occasions.js = fêtes et textes,
+              flyers.js = les 2 flyers, qr.js = QR code
 posts/        les 18 publications prêtes (textes, légendes, dates)
 reel/         outro animé (GSAP)
 worker/       Worker Cloudflare : API de l'espace d'équipe (D1), vérification Access, migrations SQL,
@@ -185,5 +194,6 @@ L'éditeur est en HTML (pas en canvas), ce qui garde la mise en forme arabe du n
 - [ ] **Avis patient** : accord de l'Ordre (un témoignage peut être assimilé à de la publicité).
 - [ ] **Repères de localisation** réels, vérifiés sur place.
 - [ ] Dates du **Ramadan** et des Aïds selon l'observation du croissant.
+- [ ] Textes arabes et français des flyers (`templates/flyers.js`), relus par le Dr El Omari.
 - [ ] Textes arabes et darija des occasions (`templates/occasions.js`), relus par le Dr El Omari.
 - [ ] Validation médicale des textes par le Dr Omari.

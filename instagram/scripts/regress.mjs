@@ -36,21 +36,35 @@ try {
       await page.goto(`${base}regress.html?post=${p.id}&slide=${s}`);
       await page.waitForFunction(() => window.__ready, null, { timeout: 30000 });
       if ((await page.evaluate(() => window.__ready)) === 'error') { console.log(`✗ ${name} : erreur d'import`); failed++; continue; }
-      const shot = PNG.sync.read(await (await page.$('.ig')).screenshot());
-      const ref = PNG.sync.read(await readFile(resolve(exp, name)));
-      const { width, height } = ref;
-      const diff = new PNG({ width, height });
-      const n = pixelmatch(ref.data, shot.data, diff.data, width, height, { threshold: 0.12 });
-      const pct = (n / (width * height)) * 100;
-      const ok = pct <= LIMIT;
-      if (!ok) failed++;
-      await writeFile(resolve(outDir, name.replace('.png', '-diff.png')), PNG.sync.write(diff));
-      await writeFile(resolve(outDir, name.replace('.png', '-scene.png')), PNG.sync.write(shot));
-      console.log(`${ok ? '✓' : '✗'} ${name.padEnd(36)} ${pct.toFixed(2)} %`);
+      await compare(name, await readFile(resolve(exp, name)));
     }
+  }
+  // Flyers : pas de publication associée, le modèle est comparé à son propre rendu
+  for (const t of ['flyer', 'flyerlumiere'].filter((t) => !filters.length || filters.some((f) => t.startsWith(f)))) {
+    await page.goto(`${base}render.html?template=${t}`);
+    await page.waitForFunction(() => window.__ready, null, { timeout: 30000 });
+    const ref = await (await page.$('.ig')).screenshot();
+    await page.goto(`${base}regress.html?template=${t}`);
+    await page.waitForFunction(() => window.__ready, null, { timeout: 30000 });
+    if ((await page.evaluate(() => window.__ready)) === 'error') { console.log(`✗ ${t} : erreur d'import`); failed++; continue; }
+    await compare(`${t}.png`, ref);
   }
 } finally {
   await browser.close();
   await server.close();
+}
+/** Compare la page affichée (rendue par l'éditeur) à l'image de référence. */
+async function compare(name, refBuffer) {
+  const shot = PNG.sync.read(await (await page.$('.ig')).screenshot());
+  const ref = PNG.sync.read(refBuffer);
+  const { width, height } = ref;
+  const diff = new PNG({ width, height });
+  const n = pixelmatch(ref.data, shot.data, diff.data, width, height, { threshold: 0.12 });
+  const pct = (n / (width * height)) * 100;
+  const ok = pct <= LIMIT;
+  if (!ok) failed++;
+  await writeFile(resolve(outDir, name.replace('.png', '-diff.png')), PNG.sync.write(diff));
+  await writeFile(resolve(outDir, name.replace('.png', '-scene.png')), PNG.sync.write(shot));
+  console.log(`${ok ? '✓' : '✗'} ${name.padEnd(36)} ${pct.toFixed(2)} %`);
 }
 process.exit(failed ? 1 : 0);

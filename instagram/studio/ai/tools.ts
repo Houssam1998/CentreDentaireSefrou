@@ -9,7 +9,7 @@ import { TEMPLATES } from '../model/postTypes';
 import { nextDate } from '../model/calendar';
 import { sanitizeHtml, plainText } from '../model/sanitize';
 import { TOKENS } from '../model/tokens';
-import { FORMATS, type El, type FontKey, type Tone } from '../model/types';
+import { FORMATS, SIZE_FORMAT, type El, type FontKey, type Tone } from '../model/types';
 import { presetById } from '../panels/dnd';
 import { checkProject, forbiddenIn, pageToPng } from '../export/export';
 import { OCCASIONS, occasionFields } from '../../templates/occasions.js';
@@ -80,7 +80,7 @@ const handlers: Record<string, (input: Obj) => Promise<ToolOutcome> | ToolOutcom
       content: JSON.stringify({
         template: key,
         label: t.label,
-        format: t.size === 'tall' ? 'story 1080 × 1920' : 'publication 1080 × 1350',
+        format: `${FORMATS[SIZE_FORMAT[t.size]].label} (${FORMATS[SIZE_FORMAT[t.size]].w} × ${FORMATS[SIZE_FORMAT[t.size]].h})`,
         fields: t.fields.map((f) => ({ key: f.k, label: f.label, type: f.type === 'ar' ? 'texte arabe' : f.type, ...(f.options ? { options: Object.keys(f.options) } : {}) })),
         defaults: t.defaults,
       }),
@@ -112,7 +112,7 @@ const handlers: Record<string, (input: Obj) => Promise<ToolOutcome> | ToolOutcom
       if ((f.type === 'select') && f.options && data[f.k] && !(data[f.k] in f.options)) fail(`« ${f.k} » doit valoir ${Object.keys(f.options).join(', ')}`);
     }
     const { project } = useEditor.getState();
-    const otherFormat = (def.size === 'tall') !== (project.format === 'story') && project.pages.some((p) => p.elements.length);
+    const otherFormat = SIZE_FORMAT[def.size] !== project.format && !(def.size === 'post' && project.format === 'square') && project.pages.some((p) => p.elements.length);
     if (mode === 'replace_page') await regeneratePage(template, data);
     else await applySlides([{ template, ...data }]);
     const notes = [ignored.length ? `Champs ignorés (inconnus pour ce modèle) : ${ignored.join(', ')}.` : '', otherFormat ? 'Attention : ce modèle n’a pas le format de la création.' : ''].filter(Boolean).join(' ');

@@ -5,7 +5,7 @@ Le fichier **`CLAUDE.md`** donne à Claude tout le contexte du projet. Il le lit
 
 ## Ce qu'il y a dans le dossier
 - **Le site web** www.centredentairesefrou.com (français et anglais) : soins, présentation du docteur et du centre, avant/après, avis Google, contact, prise de rendez-vous via Dentisto.
-- **Le Studio Instagram/TikTok** (`instagram/`) : un éditeur semblable à Canva, aux couleurs du cabinet, avec 13 modèles et 18 publications déjà rédigées. Mode d'emploi : `instagram/README.md`.
+- **Le Studio Instagram/TikTok** (`instagram/`) : un éditeur semblable à Canva, aux couleurs du cabinet, avec 15 modèles (dont 2 flyers à imprimer) et 18 publications déjà rédigées. Mode d'emploi : `instagram/README.md`.
 - **Le suivi Google Ads** (`Suivi_google_ads/`) : les rapports exportés depuis le début de la campagne (14/10/2026).
 - **Les guides** : `README.md` (où modifier quoi sur le site) et `docs/deployment-seo-ads-guide.md` (mise en ligne, référencement, publicité).
 - **Les originaux** : CV, photos du cabinet, photos avant/après (`assets/`, `before_after/`).

@@ -9,7 +9,7 @@ import { toPng } from 'html-to-image';
 import { zipSync } from 'fflate';
 import { nanoid } from 'nanoid';
 import { PageView } from '../canvas/ElementView';
-import { FORMATS, type Page, type Project, type Format } from '../model/types';
+import { FORMATS, exportRatio, type Page, type Project, type Format } from '../model/types';
 import { loadUrl, isAsset, getAssetBlob, storeAssetBlob } from '../store/assets';
 import { plainText } from '../model/sanitize';
 import { whenReady } from '../ready.js';
@@ -54,7 +54,7 @@ export function download(href: string, name: string) {
 const dataUrlToBytes = (u: string) => Uint8Array.from(atob(u.split(',')[1]), (c) => c.charCodeAt(0));
 
 export async function downloadPage(project: Project, index: number) {
-  const url = await pageToPng(project.pages[index], project.format);
+  const url = await pageToPng(project.pages[index], project.format, exportRatio(project.format));
   download(url, `${slug(project.name)}${project.pages.length > 1 ? `-${index + 1}` : ''}.png`);
 }
 
@@ -62,7 +62,7 @@ export async function downloadAllZip(project: Project, onProgress?: (i: number, 
   const files: Record<string, Uint8Array> = {};
   for (let i = 0; i < project.pages.length; i++) {
     onProgress?.(i + 1, project.pages.length);
-    files[`${slug(project.name)}-${i + 1}.png`] = dataUrlToBytes(await pageToPng(project.pages[i], project.format));
+    files[`${slug(project.name)}-${i + 1}.png`] = dataUrlToBytes(await pageToPng(project.pages[i], project.format, exportRatio(project.format)));
   }
   const zip = zipSync(files, { level: 0 });
   const url = URL.createObjectURL(new Blob([zip as BlobPart], { type: 'application/zip' }));

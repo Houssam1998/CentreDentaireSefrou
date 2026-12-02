@@ -1,8 +1,9 @@
 /**
  * Types de publication proposés par la « Nouvelle publication guidée » :
- * les 13 modèles de templates/index.js, rangés par catégorie avec une phrase d'aide.
+ * les 15 modèles de templates/index.js, rangés par catégorie avec une phrase d'aide.
  */
 import { templates } from '../../templates/index.js';
+import type { TemplateSize } from './types';
 
 export interface TemplateField {
   k: string;
@@ -12,7 +13,7 @@ export interface TemplateField {
 }
 export interface TemplateDef {
   label: string;
-  size: 'post' | 'tall';
+  size: TemplateSize;
   fields: TemplateField[];
   defaults: Record<string, string>;
 }

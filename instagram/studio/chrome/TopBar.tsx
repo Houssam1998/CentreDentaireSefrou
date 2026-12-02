@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useStore } from 'zustand';
 import { useEditor, usePage, undo, redo } from '../store/editor';
-import { FORMATS, type Format, type Tone } from '../model/types';
+import { FORMATS, exportRatio, type Format, type Tone } from '../model/types';
 import { variantsOf, surprise } from '../model/variants';
 import { PageThumb } from '../canvas/ElementView';
 import { downloadPage, downloadAllZip, exportProjectFile, checkProject, type Issue } from '../export/export';
@@ -119,7 +119,7 @@ function ExportMenu() {
           return (
             <div className="menu">
               <button type="button" onClick={() => { close(); guarded(() => downloadPage(useEditor.getState().project, idx)); }}>
-                <strong>Cette page (PNG)</strong><small>{FORMATS[s.project.format].w} × {FORMATS[s.project.format].h} px, prête pour Instagram</small>
+                <strong>Cette page (PNG)</strong><small>{Math.round(FORMATS[s.project.format].w * exportRatio(s.project.format))} × {Math.round(FORMATS[s.project.format].h * exportRatio(s.project.format))} px, {FORMATS[s.project.format].print ? 'pour l’impression (A4 en 300 ppp)' : 'prête pour Instagram'}</small>
               </button>
               <button type="button" onClick={() => { close(); guarded(() => downloadAllZip(useEditor.getState().project, (i, n) => useEditor.getState().setStatus(`Image ${i}/${n}…`))); }}>
                 <strong>Toutes les pages (ZIP)</strong><small>{s.project.pages.length} image(s), pour un carrousel</small>

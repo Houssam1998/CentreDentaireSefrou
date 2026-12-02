@@ -1,5 +1,6 @@
 /** Inspecteur (panneau de droite) : position, taille, apparence et réglages propres à chaque type d'élément. */
 import { useEditor, usePage } from '../store/editor';
+import { defaultRadius } from '../../brand/shapes.js';
 import type { El, TextEl, ImageEl, ShapeEl, IconEl, MotifEl, ComponentEl, FontKey, Mask, ShapeKind, Tone } from '../model/types';
 import { COMPONENTS } from '../model/components';
 import { ICON_NAMES, ICON_LABELS, iconSvg, measureComponent } from '../model/presets';
@@ -21,11 +22,13 @@ export const FONTS: { v: FontKey; label: string }[] = [
 ];
 
 const MASKS: { v: Mask; label: string }[] = [
-  { v: 'rect', label: 'Droit' }, { v: 'rounded', label: 'Arrondi' }, { v: 'arch', label: 'Arche' }, { v: 'stadium', label: 'Panneau' }, { v: 'circle', label: 'Cercle' },
+  { v: 'rect', label: 'Droit' }, { v: 'rounded', label: 'Arrondi' }, { v: 'arch', label: 'Arche' }, { v: 'stadium', label: 'Panneau' }, { v: 'circle', label: 'Cercle' }, { v: 'diamond', label: 'Losange' }, { v: 'chevron', label: 'Écusson' },
 ];
 const SHAPES: { v: ShapeKind; label: string }[] = [
-  { v: 'rect', label: 'Rectangle' }, { v: 'card', label: 'Carte' }, { v: 'arch', label: 'Arche' }, { v: 'glow-arch', label: 'Panneau' }, { v: 'stadium', label: 'Pastille' }, { v: 'circle', label: 'Cercle' }, { v: 'line', label: 'Filet' },
+  { v: 'rect', label: 'Rectangle' }, { v: 'card', label: 'Carte' }, { v: 'arch', label: 'Arche' }, { v: 'glow-arch', label: 'Panneau' }, { v: 'stadium', label: 'Pastille' }, { v: 'circle', label: 'Cercle' }, { v: 'line', label: 'Filet' }, { v: 'diamond', label: 'Losange' }, { v: 'chevron', label: 'Écusson' },
 ];
+/** Formes découpées : ni contour ni halo, mais une ombre portée. */
+const isCut = (s: ShapeKind) => s === 'diamond' || s === 'chevron';
 
 export function Inspector() {
   const page = usePage();
@@ -157,11 +160,13 @@ function ShapeSettings({ el, tone }: { el: ShapeEl; tone: Tone }) {
       </label>
       <div className="row">
         <div className="field small">Remplissage <ColorPicker value={el.fill} onChange={(c) => up({ fill: c })} tone={tone} allowNone /></div>
-        <div className="field small">Contour <ColorPicker value={el.stroke ?? 'transparent'} onChange={(c) => up({ stroke: c === 'transparent' ? undefined : c })} tone={tone} allowNone /></div>
+        {isCut(el.shape) ? null : <div className="field small">Contour <ColorPicker value={el.stroke ?? 'transparent'} onChange={(c) => up({ stroke: c === 'transparent' ? undefined : c })} tone={tone} allowNone /></div>}
       </div>
-      {el.stroke ? <Slider label="Épaisseur" min={1} max={12} value={el.strokeWidth ?? 2} onChange={(v) => up({ strokeWidth: v })} unit="px" /> : null}
-      {el.shape === 'rect' || el.shape === 'card' ? <Slider label="Arrondi" min={0} max={200} value={el.radius ?? 0} onChange={(v) => up({ radius: v })} unit="px" /> : null}
-      <div className="checks"><label><input type="checkbox" checked={el.glow} onChange={(e) => up({ glow: e.target.checked })} /> Halo lumineux (comme les arches du cabinet)</label></div>
+      {el.stroke && !isCut(el.shape) ? <Slider label="Épaisseur" min={1} max={12} value={el.strokeWidth ?? 2} onChange={(v) => up({ strokeWidth: v })} unit="px" /> : null}
+      {el.shape === 'rect' || el.shape === 'card' || isCut(el.shape) ? <Slider label="Arrondi" min={0} max={200} value={el.radius ?? (isCut(el.shape) ? defaultRadius(el.w, el.h) : 0)} onChange={(v) => up({ radius: v })} unit="px" /> : null}
+      <div className="checks">{isCut(el.shape)
+        ? <label><input type="checkbox" checked={!!el.shadow} onChange={(e) => up({ shadow: e.target.checked })} /> Ombre portée</label>
+        : <label><input type="checkbox" checked={el.glow} onChange={(e) => up({ glow: e.target.checked })} /> Halo lumineux (comme les arches du cabinet)</label>}</div>
     </section>
   );
 }

@@ -1,6 +1,6 @@
 /**
  * Page de contrôle (outil de développement) : importe une slide puis la rend avec l'éditeur.
- * regress.html?post=<id>&slide=<n>  — utilisée par scripts/regress.mjs pour comparer aux exports.
+ * regress.html?post=<id>&slide=<n>  ou  ?template=<modèle>  — utilisée par scripts/regress.mjs pour comparer aux exports.
  */
 import '../../brand/brand.css';
 import '../../templates/templates.css';
@@ -17,7 +17,8 @@ declare global {
 }
 
 const q = new URLSearchParams(location.search);
-const post = posts.find((p: { id: string }) => p.id === q.get('post'));
+const template = q.get('template');
+const post = template ? { id: template, template } : posts.find((p: { id: string }) => p.id === q.get('post'));
 const out = document.getElementById('out')!;
 
 (async () => {

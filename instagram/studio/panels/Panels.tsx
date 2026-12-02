@@ -19,7 +19,7 @@ import { useCloud } from '../store/cloud';
 import { plainText } from '../model/sanitize';
 import { Icon } from '../ui/Icon';
 import { IconButton } from '../ui/controls';
-import { FORMATS, type El, type ImageEl, type NewEl, type Tone } from '../model/types';
+import { FORMATS, SIZE_FORMAT, type El, type ImageEl, type NewEl, type TemplateSize, type Tone } from '../model/types';
 import { templates, renderSlide } from '../../templates/index.js';
 import { posts, slidesOf } from '../../posts/posts.js';
 
@@ -117,8 +117,8 @@ export const SlideThumb = memo(function SlideThumb({ slide, width = 128, eager =
     if (ref.current) io.observe(ref.current);
     return () => io.disconnect();
   }, [eager]);
-  const tall = (templates as Record<string, { size: string }>)[slide.template as string]?.size === 'tall';
-  const H = tall ? 1920 : 1350;
+  const size = (templates as Record<string, { size: string }>)[slide.template as string]?.size as TemplateSize | undefined;
+  const H = FORMATS[SIZE_FORMAT[size ?? 'post']].h;
   const s = width / 1080;
   return (
     <div ref={ref} className="thumb" style={{ width, height: H * s }}>
@@ -178,12 +178,12 @@ function TemplatesPanel() {
           </div>
         </Section>
       ) : null}
-      <Section title="Modèles" hint="13 mises en page">
+      <Section title="Modèles" hint={`${Object.keys(templates).length} mises en page`}>
         <div className="grid2">
           {Object.entries(templates as Record<string, { label: string; size: string }>).map(([k, t]) => (
-            <button key={k} type="button" className={`tpl-btn${(t.size === 'tall') !== (format === 'story') ? ' other-format' : ''}`} onClick={() => run(() => applySlides([{ template: k }]))} title={t.label}>
+            <button key={k} type="button" className={`tpl-btn${SIZE_FORMAT[t.size as TemplateSize] !== format && !(t.size === 'post' && format === 'square') ? ' other-format' : ''}`} onClick={() => run(() => applySlides([{ template: k }]))} title={t.label}>
               <SlideThumb slide={{ template: k }} />
-              <span className="tile-l">{t.label}{t.size === 'tall' ? ' · story' : ''}</span>
+              <span className="tile-l">{t.label}{t.size === 'tall' ? ' · story' : t.size === 'flyer' ? ' · A5 / A4' : ''}</span>
             </button>
           ))}
         </div>

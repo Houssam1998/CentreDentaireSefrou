@@ -10,7 +10,7 @@ import { nanoid } from 'nanoid';
 import { LIBRARY } from '../store/assets';
 import { toToken } from './tokens';
 import { sanitizeHtml } from './sanitize';
-import type { El, Page, Format, Tone, TextEl, FontKey, ShapeEl, Mask, ComponentName } from './types';
+import { SIZE_FORMAT, type El, type Page, type Format, type Tone, type TextEl, type FontKey, type ShapeEl, type ShapeKind, type Mask, type ComponentName, type TemplateSize } from './types';
 
 type R = { x: number; y: number; w: number; h: number };
 
@@ -71,7 +71,7 @@ export async function importSlide(slide: Record<string, unknown>): Promise<Impor
 
 function walkRoot(root: HTMLElement): Imported {
   const tone = (root.dataset.tone as Tone) || 'light';
-  const format: Format = root.dataset.size === 'tall' ? 'story' : 'post';
+  const format = SIZE_FORMAT[(root.dataset.size ?? 'post') as TemplateSize] ?? 'post';
   const R0 = root.getBoundingClientRect();
   const keyOf = urlToKey();
   const out: El[] = [];
@@ -85,7 +85,8 @@ function walkRoot(root: HTMLElement): Imported {
     return { x, y, w: Math.max(...rs.map((r) => r.x + r.w)) - x, h: Math.max(...rs.map((r) => r.y + r.h)) - y };
   };
   const base = (r: R, name?: string) => ({ id: nanoid(8), x: round(r.x), y: round(r.y), w: round(r.w), h: round(r.h), rotation: 0, opacity: 1, name });
-  const color = (c: string) => toToken(c, tone);
+  // data-colors="raw" : le modèle garde ses propres couleurs, quelle que soit l'ambiance
+  const color = (c: string) => (root.dataset.colors === 'raw' ? c : toToken(c, tone));
 
   /* ----- Fabriques ----- */
   const component = (name: ComponentName, r: R, props: Record<string, string> = {}) =>
@@ -190,6 +191,18 @@ function walkRoot(root: HTMLElement): Imported {
     const c = n.classList;
     const tag = n.tagName.toLowerCase();
 
+    // Forme ou photo déclarée par le modèle (losange, écusson, bandeau…)
+    if (n.dataset.shape) {
+      const { shape, fill, name, shadow, radius } = n.dataset;
+      const bg = getComputedStyle(n.querySelector<HTMLElement>(':scope > .fill') ?? n).backgroundColor;
+      out.push({ ...base(r, name), type: 'shape', shape: shape as ShapeKind, fill: fill ?? bg, glow: false, ...(shadow ? { shadow: true } : {}), ...(radius ? { radius: Number(radius) } : {}) });
+      return void ([...n.children] as HTMLElement[]).filter((k) => !k.classList.contains('fill')).forEach(visit);
+    }
+    if (tag === 'img' && n.dataset.mask) {
+      const [px, py] = cs.objectPosition.split(' ').map((v) => parseFloat(v));
+      const src = n.getAttribute('src') ?? '';
+      return void out.push({ ...base(r, 'Photo'), type: 'image', src: keyOf[src] ?? (n as unknown as HTMLImageElement).src, mask: n.dataset.mask as Mask, glow: false, crop: { x: px, y: py, zoom: 1 } });
+    }
     if (c.contains('ig-bg')) return void [...n.children].forEach((k) => visitBg(k as HTMLElement));
     if (c.contains('ig-head')) {
       component('logo', union([rect(n.querySelector('.mark')!), rect(n.querySelector('.names')!)]));
@@ -204,7 +217,8 @@ function walkRoot(root: HTMLElement): Imported {
     }
     if (c.contains('pill')) return component('pill', r, { icon: iconName(n.querySelector('svg')!) ?? 'phone', text: n.textContent?.trim() ?? '' });
     if (c.contains('hr-card')) return component('hours', r, { w: String(round(r.w)) });
-    if (c.contains('qr')) return component('qr', r);
+    // Le composant est dessiné en 290 px puis mis à l'échelle
+    if (c.contains('qr')) return void out.push({ ...base(r), type: 'component', name: 'qr', props: n.dataset.url ? { url: n.dataset.url } : {}, baseW: 290, baseH: 290 });
     if (c.contains('li-n')) return component('number', r, { n: n.textContent?.trim() ?? '1' });
     if (c.contains('cmp-vs')) return component('vs', r, { text: n.textContent?.trim() ?? 'ou' });
     if (c.contains('photo-arch')) {
@@ -267,7 +281,8 @@ function walkRoot(root: HTMLElement): Imported {
 
   [...root.children].forEach((k) => visit(k as HTMLElement));
 
-  const page: Page = { id: nanoid(8), tone, background: { kind: 'tone' }, elements: out };
+  const background: Page['background'] = root.dataset.bg ? { kind: 'color', color: root.dataset.bg } : { kind: 'tone' };
+  const page: Page = { id: nanoid(8), tone, background, elements: out };
   return { page, format };
 }
 

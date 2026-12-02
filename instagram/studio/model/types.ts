@@ -4,13 +4,21 @@
  */
 
 export type Tone = 'light' | 'greige' | 'night';
-export type Format = 'post' | 'story' | 'square';
+export type Format = 'post' | 'story' | 'square' | 'flyer';
 
-export const FORMATS: Record<Format, { w: number; h: number; label: string }> = {
+export const FORMATS: Record<Format, { w: number; h: number; label: string; print?: boolean }> = {
   post: { w: 1080, h: 1350, label: 'Publication 4:5' },
   story: { w: 1080, h: 1920, label: 'Story / Reel 9:16' },
   square: { w: 1080, h: 1080, label: 'Carré 1:1' },
+  flyer: { w: 1080, h: 1528, label: 'Flyer A5 / A4', print: true },
 };
+
+/** Agrandissement à l'export : un flyer sort à la taille d'un A4 en 300 points par pouce. */
+export const exportRatio = (f: Format) => (FORMATS[f].print ? 2480 / FORMATS[f].w : 1);
+
+/** Taille déclarée par un modèle (templates/index.js) → format de la création. */
+export type TemplateSize = 'post' | 'tall' | 'flyer';
+export const SIZE_FORMAT: Record<TemplateSize, Format> = { post: 'post', tall: 'story', flyer: 'flyer' };
 
 /** Jeton de couleur (voir tokens.ts) ou couleur CSS libre (#hex, rgb…). */
 export type Color = string;
@@ -59,7 +67,7 @@ export interface BoxStyle {
   padding?: string;
 }
 
-export type Mask = 'rect' | 'rounded' | 'arch' | 'stadium' | 'circle';
+export type Mask = 'rect' | 'rounded' | 'arch' | 'stadium' | 'circle' | 'diamond' | 'chevron';
 
 export interface ImageEl extends Base {
   type: 'image';
@@ -69,7 +77,7 @@ export interface ImageEl extends Base {
   crop: { x: number; y: number; zoom: number }; // x,y en % (object-position), zoom ≥ 1
 }
 
-export type ShapeKind = 'rect' | 'card' | 'arch' | 'glow-arch' | 'stadium' | 'circle' | 'line';
+export type ShapeKind = 'rect' | 'card' | 'arch' | 'glow-arch' | 'stadium' | 'circle' | 'line' | 'diamond' | 'chevron';
 
 export interface ShapeEl extends Base {
   type: 'shape';
@@ -78,6 +86,7 @@ export interface ShapeEl extends Base {
   stroke?: Color;
   strokeWidth?: number;
   glow: boolean;
+  shadow?: boolean; // ombre portée (losange, écusson)
   radius?: number;
 }
 

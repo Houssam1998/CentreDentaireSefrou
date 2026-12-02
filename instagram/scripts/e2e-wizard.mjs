@@ -7,7 +7,8 @@
  */
 import { createServer } from 'vite';
 import { chromium } from 'playwright';
-import { mkdir } from 'node:fs/promises';
+import { PNG } from 'pngjs';
+import { mkdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 
@@ -60,7 +61,7 @@ try {
   const nextCards = await page.locator('.wiz-occ').count();
   const types = await page.locator('.wiz-type').count();
   ok('prochaines occasions dans l’assistant', nextCards === 3, `${nextCards} cartes`);
-  ok('les 13 types de publication', types === 13, `${types} types`);
+  ok('les 15 types de publication', types === 15, `${types} types`);
   await page.screenshot({ path: resolve(out, 'wiz-1-types.png') });
 
   // 3. Étape 2 : Fête → Aïd al-Adha
@@ -134,7 +135,34 @@ try {
   s = await state();
   ok('publication « Conseil » créée', has(s.texts, 'fil dentaire') && s.source?.template === 'conseil');
 
-  // 10. Petit écran (tablette)
+  // 10. Flyers : création au format imprimé, tout est modifiable, export en 300 ppp
+  for (const t of ['flyer', 'flyerlumiere']) {
+    await page.click('.topbar button:has-text("Mes créations")');
+    await page.click('.modal button:has-text("Flyer A5 / A4")');
+    await page.click(`.wiz-type[data-template="${t}"]`);
+    await page.click('.wiz-preview button:has-text("Créer la publication")');
+    await page.waitForSelector('.modal', { state: 'detached' });
+    await page.waitForFunction(() => document.querySelectorAll('.workspace .ig.free .el').length > 30);
+    s = await state();
+    ok(`${t} : format flyer, textes modifiables`, s.format === 'flyer' && s.source?.template === t && has(s.texts, 'Implants'), `${s.texts.length} textes`);
+    await page.locator('.workspace .el-text-wrap', { hasText: 'Aligneurs' }).first().dblclick();
+    await page.waitForSelector('.el-text.editing');
+    await page.keyboard.press('Control+a');
+    await page.keyboard.type('Gouttières');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(200);
+    s = await state();
+    ok(`${t} : texte modifié au double-clic`, has(s.texts, 'Gouttières'));
+    await page.screenshot({ path: resolve(out, `wiz-${t}.png`) });
+    await page.click('.topbar button:has-text("Télécharger")');
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.click('.menu button:has-text("Cette page")')]);
+    const file = resolve(out, `${t}-export.png`);
+    await dl.saveAs(file);
+    const png = PNG.sync.read(await readFile(file));
+    ok(`${t} : PNG A4 en 300 ppp`, png.width === 2480 && Math.abs(png.height - 3508) <= 1, `${png.width} × ${png.height}`);
+  }
+
+  // 11. Petit écran (tablette)
   await page.setViewportSize({ width: 820, height: 1000 });
   await page.click('[data-guided]');
   await page.click('.wiz-type[data-template="fete"]');

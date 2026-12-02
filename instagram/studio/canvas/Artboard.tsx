@@ -140,9 +140,12 @@ export function Artboard() {
   );
 }
 
-/** Zone visible sur la grille du profil Instagram (recadrage 3:4). */
+/** Zone visible sur la grille du profil Instagram (recadrage 3:4) ; pour un flyer, marge d'impression. */
 function safeRect(format: keyof typeof FORMATS): React.CSSProperties {
-  const { w, h } = FORMATS[format];
+  const { w, h, print } = FORMATS[format];
+  // Imprimé : 5 mm de marge sur un A5 (148 mm de large)
+  const m = Math.round((w * 5) / 148);
+  if (print) return { left: m, top: m, width: w - 2 * m, height: h - 2 * m };
   const cw = Math.min(w, (h * 3) / 4), ch = Math.min(h, (w * 4) / 3);
   return { left: (w - cw) / 2, top: (h - ch) / 2, width: cw, height: ch };
 }

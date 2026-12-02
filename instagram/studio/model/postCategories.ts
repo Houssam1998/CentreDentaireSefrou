@@ -55,5 +55,13 @@ export const CATEGORIES: PostCategory[] = [
       { template: 'reelcover', title: 'Couverture de reel / story', help: 'Format vertical 1080 × 1920.' },
     ],
   },
+  {
+    id: 'imprimes',
+    title: 'Imprimés',
+    types: [
+      { template: 'flyer', title: 'Flyer du cabinet', help: 'Le flyer d’origine, complété. À imprimer en A5 ou A4.' },
+      { template: 'flyerlumiere', title: 'Flyer « Lumière & lignes d’or »', help: 'Le flyer dans la charte du cabinet, avec ses photos. À imprimer en A5 ou A4.' },
+    ],
+  },
 ];
 

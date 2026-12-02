@@ -15,7 +15,7 @@ export const TONE_KEYS = ['light', 'greige', 'night'] as const;
 export const ICON_KEYS = [
   'tooth', 'sparkle', 'brush', 'floss', 'water', 'sugar', 'calendar', 'clock', 'pin', 'phone', 'whatsapp', 'instagram', 'tiktok', 'globe',
   'check', 'cross', 'dot', 'drop', 'gum', 'shield', 'scan', 'aligner', 'braces', 'moon', 'sleep', 'bite', 'implant', 'heart', 'team',
-  'star', 'cherry', 'arrow', 'swipe', 'bulb',
+  'star', 'cherry', 'arrow', 'swipe', 'bulb', 'toothShield', 'toothAligner', 'toothBrush', 'toothSparkle',
 ];
 
 /** Éléments prêts à l'emploi (identifiants de studio/panels/dnd.ts → presetById). Vérifié par scripts/e2e-ai.mjs. */
@@ -25,6 +25,7 @@ export const PRESETS: Record<string, string> = {
   'text:quote': 'Citation', 'text:sign': 'Signature', 'text:small': 'Petit texte',
   'shape:card': 'Carte', 'shape:arch': 'Arche lumineuse', 'shape:stadium': 'Panneau lumineux', 'shape:circle': 'Cercle', 'shape:rect': 'Rectangle',
   'shape:rounded': 'Rectangle arrondi', 'shape:pill': 'Contour pastille', 'shape:line': 'Filet doré', 'shape:line-c': 'Filet centré',
+  'shape:diamond': 'Losange', 'shape:chevron': 'Écusson',
   'motif:waves': 'Lignes d’or', 'motif:wall': 'Arches du mur (3 panneaux)', 'motif:mark': 'Repère du logo', 'motif:flag': 'Drapeau du Maroc (arche)',
   'motif:yaz': 'Yaz amazigh', 'motif:crescent': 'Croissant', 'motif:lantern': 'Lanterne', 'motif:stars': '5 étoiles',
   'comp:logo': 'Logo', 'comp:logo-big': 'Logo (grand)', 'comp:footer': 'Pied de page (Instagram, téléphone, adresse)',

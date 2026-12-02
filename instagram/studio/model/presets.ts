@@ -41,6 +41,8 @@ export const SHAPE_PRESETS: Preset[] = [
   { id: 'rect', label: 'Rectangle', make: () => [{ type: 'shape', shape: 'rect', w: 600, h: 300, fill: 'accent', glow: false, radius: 0 }] },
   { id: 'rounded', label: 'Rectangle arrondi', make: () => [{ type: 'shape', shape: 'rect', w: 600, h: 300, fill: 'accent', glow: false, radius: 36 }] },
   { id: 'pill', label: 'Contour pastille', make: () => [{ type: 'shape', shape: 'stadium', w: 420, h: 90, fill: 'transparent', stroke: 'gold2', strokeWidth: 2, glow: false }] },
+  { id: 'diamond', label: 'Losange', make: () => [{ type: 'shape', shape: 'diamond', w: 320, h: 320, fill: '#ffffff', glow: false, shadow: true }] },
+  { id: 'chevron', label: 'Écusson', make: () => [{ type: 'shape', shape: 'chevron', w: 380, h: 250, fill: 'accent', glow: false }] },
   { id: 'line', label: 'Filet doré', make: () => [{ type: 'shape', shape: 'line', w: 240, h: 3, fill: 'linear-gradient(90deg, #c8a97e, transparent)', glow: false }] },
   { id: 'line-c', label: 'Filet centré', make: () => [{ type: 'shape', shape: 'line', w: 300, h: 3, fill: 'linear-gradient(90deg, transparent, #c8a97e, transparent)', glow: false }] },
 ];
@@ -108,4 +110,5 @@ export const ICON_LABELS: Record<string, string> = {
   pin: 'adresse', phone: 'téléphone', whatsapp: 'whatsapp', instagram: 'instagram', tiktok: 'tiktok', globe: 'site web', check: 'coche', cross: 'croix', dot: 'point',
   drop: 'goutte', gum: 'gencive', shield: 'protection', scan: 'scanner', aligner: 'aligneur', braces: 'bagues', moon: 'lune', sleep: 'sommeil',
   bite: 'mâchoire', implant: 'implant', heart: 'cœur', team: 'équipe', star: 'étoile', cherry: 'cerises', arrow: 'flèche', swipe: 'glisser', bulb: 'idée',
+  toothShield: 'dent protégée', toothAligner: 'dent et aligneur', toothBrush: 'dent et brosse', toothSparkle: 'dent éclatante',
 };

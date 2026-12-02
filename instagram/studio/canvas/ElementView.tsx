@@ -7,6 +7,7 @@ import { FORMATS } from '../model/types';
 import { css } from '../model/tokens';
 import { componentHtml } from '../model/components';
 import { useImageUrl } from '../store/assets';
+import { clipPath } from '../../brand/shapes.js';
 import { icons, waves, flag, yaz, crescent, lantern, stars, logo } from '../../brand/motifs.js';
 
 export const FONT: Record<FontKey, string> = {
@@ -43,7 +44,7 @@ export const PageView = memo(function PageView({ page, format, editingId, onComm
   const style: CSSProperties = { width: w, height: h };
   if (bg.kind === 'color' && bg.color) style.background = bg.color;
   return (
-    <div className={`ig free ${className}`} data-tone={page.tone} data-size={format === 'story' ? 'tall' : 'post'} style={style} data-page={page.id}>
+    <div className={`ig free ${className}`} data-tone={page.tone} data-size={format === 'story' ? 'tall' : format === 'flyer' ? 'flyer' : 'post'} style={style} data-page={page.id}>
       {bg.kind === 'image' && bg.image ? <BgImage src={bg.image} overlay={bg.overlay ?? 0.35} /> : null}
       {page.elements.map((el) =>
         el.hidden ? null : (
@@ -166,7 +167,7 @@ function ImageView({ el }: { el: ImageEl }) {
   const url = useImageUrl(el.src);
   const { x, y, zoom } = el.crop;
   return (
-    <div className={`el-image${el.glow ? ' el-glow' : ''}`} style={{ borderRadius: maskRadius(el.mask, el.w) }}>
+    <div className={`el-image${el.glow ? ' el-glow' : ''}`} style={{ borderRadius: maskRadius(el.mask, el.w), clipPath: clipPath(el.mask, el.w, el.h) }}>
       {url ? (
         <img src={url} alt="" draggable={false} style={{ objectPosition: `${x}% ${y}%`, transform: `scale(${zoom})`, transformOrigin: `${x}% ${y}%` }} />
       ) : null}
@@ -177,6 +178,15 @@ function ImageView({ el }: { el: ImageEl }) {
 function ShapeView({ el }: { el: ShapeEl }) {
   const s: CSSProperties = {};
   const fill = css(el.fill, 'transparent');
+  const clip = clipPath(el.shape, el.w, el.h, el.radius);
+  if (clip) {
+    // L'ombre est portée par le parent : clip-path couperait celle de la forme
+    return (
+      <div className={`el-shape${el.shadow ? ' drop' : ''}`}>
+        <div style={{ width: '100%', height: '100%', background: fill, clipPath: clip }} />
+      </div>
+    );
+  }
   s.background = fill;
   if (el.stroke) s.border = `${el.strokeWidth ?? 2}px solid ${css(el.stroke)}`;
   let cls = 'el-shape';
@@ -222,7 +232,7 @@ function MotifView({ el }: { el: MotifEl }) {
   return (
     <div
       className={`el-motif m-${el.kind}${el.glow ? ' el-glow' : ''}`}
-      style={{ color: css(el.color), borderRadius: maskRadius(el.mask, el.w) }}
+      style={{ color: css(el.color), borderRadius: maskRadius(el.mask, el.w), clipPath: clipPath(el.mask ?? '', el.w, el.h) }}
       dangerouslySetInnerHTML={{ __html: motifSvg(el) }}
     />
   );

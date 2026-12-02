@@ -98,7 +98,7 @@ async function route(req: Request, env: Env, url: URL, email: string, ctx: Execu
       // Quelqu'un d'autre a enregistré entre-temps : on ne l'écrase pas sans accord
       if (cur && !body.force && body.baseVersion !== cur.version) return json({ conflict: true, meta: meta(cur) }, 409);
       const name = String(p.name ?? 'Sans titre').slice(0, 120);
-      const format = ['post', 'story', 'square'].includes(String(p.format)) ? String(p.format) : 'post';
+      const format = ['post', 'story', 'square', 'flyer'].includes(String(p.format)) ? String(p.format) : 'post';
       // Écriture conditionnelle (atomique) : si quelqu'un a enregistré entre la lecture et l'écriture,
       // aucune ligne n'est modifiée et on signale le conflit au lieu d'écraser son travail.
       const res = cur

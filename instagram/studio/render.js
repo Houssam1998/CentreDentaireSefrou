@@ -6,7 +6,8 @@ import { posts, slidesOf } from '../posts/posts.js';
 import { whenReady } from './ready.js';
 
 const q = new URLSearchParams(location.search);
-const post = posts.find((p) => p.id === q.get('post'));
+const template = q.get('template'); // un modèle seul, avec ses textes d'exemple
+const post = template ? { id: template, template } : posts.find((p) => p.id === q.get('post'));
 const out = document.getElementById('out');
 
 if (!post) {

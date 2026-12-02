@@ -1,6 +1,6 @@
 /**
  * Modèles de publication.
- * Chaque modèle déclare : label (nom affiché), size ('post' 1080×1350 ou 'tall' 1080×1920),
+ * Chaque modèle déclare : label (nom affiché), size ('post' 1080×1350, 'tall' 1080×1920 ou 'flyer' 1080×1528),
  * fields (champs du formulaire du Studio), defaults (contenu d'exemple), render(d) → HTML.
  *
  * Mise en forme dans les champs : **gras**, *accent* (italique coloré), retour à la ligne = nouvelle ligne.
@@ -10,7 +10,8 @@ import { brand, hours } from '../config.js';
 import { icons, arches, waves, flag, yaz, crescent, lantern, stars, logo } from '../brand/motifs.js';
 import { photoUrl } from '../brand/photos.js';
 import { md, rows, icon, head, badge, foot, frame, cornerWaves } from './parts.js';
-import QRCode from 'qrcode';
+import { qr } from './qr.js';
+import { flyers } from './flyers.js';
 import { OCCASIONS, OCCASION_OPTIONS, upcomingYear } from './occasions.js';
 
 const TONES = { light: 'Clair (ivoire)', greige: 'Grège (mur du cabinet)', night: 'Soirée (sombre)' };
@@ -221,18 +222,6 @@ const horaires = {
   },
 };
 
-let qrCache = { url: '', svg: '' };
-export function qr(url) {
-  if (qrCache.url === url) return qrCache.svg;
-  // Construit le SVG à partir de la matrice (synchrone, net à toute taille)
-  const { size, data } = QRCode.create(url, { errorCorrectionLevel: 'M' }).modules;
-  let path = '';
-  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (data[y * size + x]) path += `M${x} ${y}h1v1h-1z`;
-  const svg = `<svg viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges"><path fill="currentColor" d="${path}"/></svg>`;
-  qrCache = { url, svg };
-  return svg;
-}
-
 /** Lignes du tableau des horaires (aussi utilisées par l'éditeur). */
 export function hoursRows() {
   return hours.map((h) => `<div class="hr-row${h.time ? '' : ' closed'}">
@@ -433,7 +422,8 @@ const reelcover = {
   },
 };
 
-export const templates = { annonce, conseil, liste, comparatif, vraifaux, horaires, localisation, fete, avis, soins, couverture, contact, reelcover };
+export const templates = { annonce, conseil, liste, comparatif, vraifaux, horaires, localisation, fete, avis, soins, couverture, contact, reelcover, ...flyers };
+export { qr };
 
 /** Rend une slide : modèle + valeurs par défaut + données saisies. */
 export function renderSlide(slide) {

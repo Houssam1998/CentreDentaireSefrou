@@ -10,6 +10,7 @@ import { CATEGORIES, TEMPLATES, typeOf, type TemplateField } from '../model/post
 import { upcoming, nextDate, longDate, inDaysLabel, isoDay } from '../model/calendar';
 import { OCCASIONS, occasionFields, usesBig } from '../../templates/occasions.js';
 import { OccasionIcon } from '../ui/OccasionIcon';
+import { SIZE_FORMAT } from '../model/types';
 import { photos } from '../../brand/photos.js';
 import { SlideThumb } from '../panels/Panels';
 import { Modal } from './Dialogs';
@@ -160,14 +161,14 @@ function TypeStep({ onChoose }: { onChoose: (template: string, occasion?: string
           <h3>{c.title}</h3>
           <div className="wiz-types">
             {c.types.map((t) => {
-              const tall = TEMPLATES[t.template].size === 'tall';
+              const own = SIZE_FORMAT[TEMPLATES[t.template].size];
               return (
                 <button key={t.template} type="button" className="wiz-type" onClick={() => onChoose(t.template)} data-template={t.template}>
                   <SlideThumb slide={{ template: t.template }} width={96} />
                   <span>
                     <strong>{t.title}</strong>
                     <small>{t.help}</small>
-                    {tall !== (format === 'story') ? <small className="wiz-warn">Format {tall ? 'story' : 'publication'}</small> : null}
+                    {own !== format && !(own === 'post' && format === 'square') ? <small className="wiz-warn">Format {own === 'story' ? 'story' : own === 'flyer' ? 'flyer' : 'publication'}</small> : null}
                   </span>
                 </button>
               );
