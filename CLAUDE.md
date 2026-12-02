@@ -25,7 +25,7 @@ Le projet est mené à deux : le **Dr Amine El Omari** (le dentiste, propriétai
 | `site-worker/` | Petit Worker du site : `/api/reviews` et rafraîchissement **chaque nuit** des avis Google (Places API → KV, avis 4★ et 5★). Le reste du site reste statique. |
 | `public/` | Logo, favicon, vidéo d'accueil. |
 | `docs/deployment-seo-ads-guide.md` | Guide du déploiement, du référencement (SEO) et de la publicité (en anglais). |
-| `instagram/` | Kit Instagram/TikTok : **Studio** (éditeur type Canva en React), 15 modèles (dont 2 flyers A5/A4, `templates/flyers.js`), 18 publications rédigées, **publication guidée** (type → occasion, `templates/occasions.js`), **calendrier des fêtes**, **assistant IA Claude** (`studio/ai/`, `worker/ai.ts`), outro des reels, Worker Cloudflare (espace d'équipe D1 + Cloudflare Access). Mode d'emploi : `instagram/README.md`. |
+| `instagram/` | Kit Instagram/TikTok : **Studio** (éditeur type Canva en React), 18 modèles (dont 2 flyers A5/A4, `templates/flyers.js`, un dossier cartonné A4, `templates/dossier.js`, et 2 enveloppes, `templates/enveloppe.js`), 18 publications rédigées, **publication guidée** (type → occasion, `templates/occasions.js`), **calendrier des fêtes**, **assistant IA Claude** (`studio/ai/`, `worker/ai.ts`), outro des reels, Worker Cloudflare (espace d'équipe D1 + Cloudflare Access). Mode d'emploi : `instagram/README.md`. |
 | `.github/workflows/check.yml` | Vérifications automatiques à chaque push (types, builds, tests ; sans secret ni déploiement). |
 | `Suivi_google_ads/` | Exports CSV et captures Google Ads (campagne depuis le 14/10/2026), rangés par date d'export. Privé. |
 | `assets/`, `before_after/` | Originaux bruts (CV du docteur, photos). Les versions optimisées utilisées par le site sont dans `src/assets/`. Privé. |
@@ -78,6 +78,9 @@ npm run ig:setup -- --emails a@x.com,b@y.com --deploy   # configure l'accès au 
 - **13/11** : passation du dossier au Dr El Omari (ce fichier et `LISEZ-MOI_DR_OMARI.md`).
 - **22/11, v5** : horaires officiels ; avis Google remontés juste après l'accueil et rafraîchis chaque nuit ; Studio : publication guidée (type → occasion, textes pré-remplis), calendrier des fêtes, assistant IA Claude ; vérifications GitHub. Site et Studio déployés le jour même.
 - **02/12** : deux flyers à imprimer dans le Studio (prototype `assets/Flyer.jpg` complété, et version « Lumière & lignes d'or »), format A5/A4, formes losange et écusson. Studio redéployé le jour même.
+- **02/12 (suite)** : flyer du cabinet : photo du prototype, chirurgie orale à la place du détartrage, sans le dimanche, nouveau logo (`brand/logo-complet.svg`), 6 combinaisons de couleurs. Mention « Photo d'illustration » retirée de ce flyer à la demande de Houssam. Studio redéployé le jour même.
+- **02/12 (suite)** : dossier cartonné A4 (chemise, porte-documents) dans le Studio, 4 modèles dans le style de la carte de visite, nouveau format « Dossier A4 ». Le titre « Spécialiste en Implantologie… » de la carte n'est pas repris. Studio redéployé le jour même.
+- **02/12 (suite)** : choix faits : flyer **F** (palette par défaut), dossier **1 · Carte de visite**. Enveloppes blanches 110 × 220 et A4 (229 × 324), 3 modèles chacune ; modèle **1 · Logo** retenu (logo au centre, coordonnées sur deux lignes en bas). Studio redéployé le jour même.
 
 ## Reste à faire
 - [ ] Confirmer l'e-mail du cabinet (`src/data/site.ts`). Horaires officiels confirmés le 22/11/2026 : lun.–ven. 09:00–18:00, sam. 09:00–13:00.
@@ -89,5 +92,8 @@ npm run ig:setup -- --emails a@x.com,b@y.com --deploy   # configure l'accès au 
 - [x] Avis Google automatiques (22/11/2026) : clé Google Places (secret `GOOGLE_PLACES_KEY`, projet Google Cloud « Centre Dentaire Sefrou », compte prépayé), `googlePlaceId`, KV `REVIEWS`. Voir `README.md` → « Avis Google ».
 - [ ] Assistant IA du Studio : clé API Claude (secret `ANTHROPIC_API_KEY`) avec plafond mensuel sur console.anthropic.com. Voir `instagram/README.md`.
 - [ ] Relecture par le docteur des textes arabes et darija des occasions (`instagram/templates/occasions.js`).
+- [ ] Flyer (combinaison F retenue) : obtenir la photo d'origine en haute définition (et ses droits) avant l'impression.
+- [ ] Nouveau logo : décider s'il remplace l'ancien dans tout le Studio et sur le site.
+- [ ] Dossier cartonné (modèle 1) et enveloppes (modèle 1) : confirmer le titre du docteur et l'adresse (« 1er étage », absent de `site.ts`) ; obtenir le gabarit de l'imprimeur.
 - [ ] Flyers : relecture des textes (arabe surtout) par le docteur, accord de l'Ordre avant distribution, test du QR code sur papier.
 - [ ] Mettre les mêmes horaires sur la fiche Google Business Profile.

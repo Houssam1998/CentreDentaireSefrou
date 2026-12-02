@@ -34,20 +34,34 @@ const contactLines = () => [
   line('globe', brand.website),
 ].join('');
 
-const hoursLines = () => hours.map((h) => `<div class="fl-hr"><p>${h.fr}</p><p class="t">${h.time ? h.time.join(' · ') : 'Fermé'}</p></div>`).join('');
+const hoursLines = () => hours.filter((h) => h.time).map((h) => `<div class="fl-hr"><p>${h.fr}</p><p class="t">${h.time.join(' · ')}</p></div>`).join('');
 
 const qrBlock = () => `<div class="fl-qr"><div class="qr" data-url="${brand.bookingUrl}">${qr(brand.bookingUrl)}</div><p class="fr">Rendez-vous en ligne</p><p class="ar">حجز موعد</p></div>`;
 
 /* ------------------------------------------------------------------ */
 /* Prototype complété                                                   */
 
-const BROWN = '#52463a';
-const TAN = '#dab184';
+/**
+ * Couleurs du flyer : le marron du prototype (#52463a) et les couleurs du site (src/styles/global.css) :
+ * sarcelle #0f6e77, sarcelle foncé #0b5960, or #c8a97e, or profond #9a7b4f, ivoire #faf8f4.
+ *  struct : bandeau du logo, bordure de la photo, bandeau du bas ; col : colonne ; bar : bandeau du titre ;
+ *  ac : textes arabes ; ic : icônes ; cap : icônes et titres sur le bandeau du bas ; bg : page.
+ */
+const PALETTES = {
+  origine: { label: 'A · Marron et sable (prototype)', struct: '#52463a', col: '#dab184', bar: '#52463a', ac: '#7a5c36', ic: '#2b241e', cap: '#e9c9a1', bg: '#ffffff' },
+  or: { label: 'B · Marron et or du site', struct: '#52463a', col: '#c8a97e', bar: '#86683d', ac: '#86683d', ic: '#52463a', cap: '#e8d3b0', bg: '#faf8f4' },
+  sarcelle: { label: 'C · Marron et colonne sarcelle', struct: '#52463a', col: '#0f6e77', bar: '#0f6e77', ac: '#0f6e77', ic: '#52463a', cap: '#e8d3b0', bg: '#faf8f4' },
+  inverse: { label: 'D · Sarcelle et colonne marron', struct: '#0b5960', col: '#52463a', bar: '#52463a', ac: '#0f6e77', ic: '#52463a', cap: '#e8d3b0', bg: '#faf8f4' },
+  site: { label: 'E · Sarcelle et or, titre marron', struct: '#0b5960', col: '#c8a97e', bar: '#52463a', ac: '#0f6e77', ic: '#52463a', cap: '#e8d3b0', bg: '#faf8f4' },
+  grege: { label: 'F · Marron et grège, touches sarcelle', struct: '#52463a', col: '#d9d2c7', bar: '#0f6e77', ac: '#0f6e77', ic: '#0f6e77', cap: '#d9d2c7', bg: '#ffffff' },
+};
+const PALETTE_OPTIONS = Object.fromEntries(Object.entries(PALETTES).map(([k, p]) => [k, p.label]));
 
 const flyer = {
   label: 'Flyer du cabinet (prototype complété)',
   size: 'flyer',
   fields: [
+    { k: 'palette', label: 'Couleurs', type: 'select', options: PALETTE_OPTIONS },
     { k: 'photo', label: 'Photo', type: 'photo' }, { k: 'photoPos', label: 'Cadrage photo (x% y%)', type: 'text' },
     { k: 'title1', label: 'Titre, ligne 1', type: 'text' }, { k: 'title2', label: 'Titre, ligne 2 (bandeau)', type: 'text' }, { k: 'titleAr', label: 'Titre (AR)', type: 'ar' },
     { k: 'textFr', label: 'Texte (FR)', type: 'textarea' },
@@ -55,19 +69,20 @@ const flyer = {
     { k: 'points', label: '6 soins, un par ligne', type: 'textarea' },
   ],
   defaults: {
-    photo: 'smile-closeup', photoPos: '0% 40%',
+    palette: 'grege', photo: 'flyer-sourire', photoPos: '50% 50%',
     title1: 'Soins dentaires', title2: 'professionnels', titleAr: 'رعاية مهنية لأسنانكم',
     textFr: 'Du contrôle à l’implant, chaque étape vous est expliquée. Radiographie 3D et scanner intra-oral au cabinet.',
     services: [
       'toothShield | Prévention | الوقاية',
       'implant | Implants | زراعة الأسنان',
       'toothAligner | Aligneurs | التقويم الشفاف',
-      'toothBrush | Détartrage | إزالة الجير',
+      'toothSurgery | Chirurgie orale | جراحة الفم',
       'toothSparkle | Blanchiment | تبييض الأسنان',
     ].join('\n'),
     points: 'Facettes\nSmile design\nCouronnes\nSoin des caries\nSoin des gencives\nDents de sagesse',
   },
   render(d) {
+    const p = PALETTES[d.palette] ?? PALETTES.origine;
     // Centres des 5 losanges, en quinconce comme sur le prototype
     const spots = [[180, 414], [400, 592], [180, 770], [400, 948], [180, 1126]];
     const H = 160;
@@ -75,15 +90,13 @@ const flyer = {
       name: `Losange ${i + 1}`, shadow: true, cls: 'fl-dia',
       inner: `<span class="ic">${icon(ic)}</span><div class="ln" data-shape="line" data-fill="#8f867d"></div><p class="fr">${md(fr)}</p><p class="ar">${md(ar ?? '')}</p>`,
     })).join('');
-    const stock = d.photo && !d.photo.startsWith('clinic/') && !d.photo.startsWith('asset:');
     const photoBox = { left: 0, top: 0, width: 1046, height: 800 };
-    return `<div class="ig fl fl1" data-tone="light" data-size="flyer" data-bg="#ffffff" data-colors="raw" style="background:#ffffff">
-      ${cut('chevron', { left: 0, top: 0, width: 1080, height: 846 }, BROWN, { name: 'Bordure de la photo' })}
+    return `<div class="ig fl fl1" data-tone="light" data-size="flyer" data-bg="${p.bg}" data-colors="raw" style="background:${p.bg};--struct:${p.struct};--col:${p.col};--bar:${p.bar};--ac:${p.ac};--ic:${p.ic};--cap:${p.cap}">
+      ${cut('chevron', { left: 0, top: 0, width: 1080, height: 846 }, p.struct, { name: 'Bordure de la photo' })}
       <img class="fl-abs fl-photo" data-mask="chevron" src="${photoUrl(d.photo)}" style="${px(photoBox)};object-position:${d.photoPos || '50% 50%'};clip-path:${clipPath('chevron', photoBox.width, photoBox.height)}" alt="">
-      ${stock ? '<p class="fl-abs fl1-credit">Photo d’illustration</p>' : ''}
-      <div class="fl-abs fl1-col" data-shape="rect" data-radius="32" data-name="Colonne sable"></div>
-      ${cut('chevron', { left: 88, top: 0, width: 368, height: 250 }, BROWN, { name: 'Bandeau du logo' })}
-      <div class="fl-abs fl1-mark">${logo.mark}</div><div class="fl-abs fl1-ar">${logo.ar}</div><div class="fl-abs fl1-fr">${logo.fr}</div>
+      <div class="fl-abs fl1-col" data-shape="rect" data-radius="32" data-name="Colonne"></div>
+      ${cut('chevron', { left: 88, top: 0, width: 368, height: 262 }, p.struct, { name: 'Bandeau du logo' })}
+      <div class="fl-abs fl1-logo" data-motif="logo">${logo.full}</div>
       ${diamonds}
       <div class="fl-abs fl1-text">
         <p class="h">${md(d.title1)}</p>

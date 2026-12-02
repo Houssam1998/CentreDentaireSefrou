@@ -7,7 +7,7 @@ import { whenReady } from './ready.js';
 
 const q = new URLSearchParams(location.search);
 const template = q.get('template'); // un modèle seul, avec ses textes d'exemple
-const post = template ? { id: template, template } : posts.find((p) => p.id === q.get('post'));
+const post = template ? { ...Object.fromEntries(q), id: template, template } : posts.find((p) => p.id === q.get('post'));
 const out = document.getElementById('out');
 
 if (!post) {

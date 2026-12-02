@@ -55,6 +55,8 @@ export const MOTIF_PRESETS: Preset[] = [
     { type: 'shape', shape: 'glow-arch', x: 178, y: 150, w: 150, h: 560, fill: 'arch', glow: true },
   ] },
   { id: 'mark', label: 'Repère du logo', make: () => [{ type: 'motif', kind: 'mark', w: 220, h: 223, color: 'gold' }] },
+  { id: 'logo', label: 'Logo complet', make: () => [{ type: 'motif', kind: 'logo', w: 360, h: 298, color: 'text' }] },
+  { id: 'lignes', label: 'Lignes du logo', make: () => [{ type: 'motif', kind: 'lignes', w: 700, h: 560, color: 'gold', params: { vx: 420, vy: 110, vw: 440, vh: 352 }, strokeWidth: 1.4 }] },
   { id: 'flag', label: 'Drapeau (arche)', make: () => [{ type: 'motif', kind: 'flag', w: 340, h: 400, color: 'text', mask: 'arch', glow: true }] },
   { id: 'yaz', label: 'Yaz ⵣ', make: () => [{ type: 'motif', kind: 'yaz', w: 120, h: 160, color: 'accent' }] },
   { id: 'crescent', label: 'Croissant', make: () => [{ type: 'motif', kind: 'crescent', w: 170, h: 170, color: 'gold2' }] },
@@ -110,5 +112,5 @@ export const ICON_LABELS: Record<string, string> = {
   pin: 'adresse', phone: 'téléphone', whatsapp: 'whatsapp', instagram: 'instagram', tiktok: 'tiktok', globe: 'site web', check: 'coche', cross: 'croix', dot: 'point',
   drop: 'goutte', gum: 'gencive', shield: 'protection', scan: 'scanner', aligner: 'aligneur', braces: 'bagues', moon: 'lune', sleep: 'sommeil',
   bite: 'mâchoire', implant: 'implant', heart: 'cœur', team: 'équipe', star: 'étoile', cherry: 'cerises', arrow: 'flèche', swipe: 'glisser', bulb: 'idée',
-  toothShield: 'dent protégée', toothAligner: 'dent et aligneur', toothBrush: 'dent et brosse', toothSparkle: 'dent éclatante',
+  toothShield: 'dent protégée', toothAligner: 'dent et aligneur', toothBrush: 'dent et brosse', toothSparkle: 'dent éclatante', toothSurgery: 'chirurgie orale',
 };

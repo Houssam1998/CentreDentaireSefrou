@@ -198,6 +198,11 @@ function walkRoot(root: HTMLElement): Imported {
       out.push({ ...base(r, name), type: 'shape', shape: shape as ShapeKind, fill: fill ?? bg, glow: false, ...(shadow ? { shadow: true } : {}), ...(radius ? { radius: Number(radius) } : {}) });
       return void ([...n.children] as HTMLElement[]).filter((k) => !k.classList.contains('fill')).forEach(visit);
     }
+    if (n.dataset.motif === 'logo') return void out.push({ ...base(r, 'Logo'), type: 'motif', kind: 'logo', color: color(cs.color) });
+    if (n.dataset.motif === 'lignes') {
+      const [vx, vy, vw, vh] = n.dataset.view!.split(' ').map(Number);
+      return void out.push({ ...base(r, 'Lignes du logo'), type: 'motif', kind: 'lignes', color: color(cs.color), params: { vx, vy, vw, vh }, strokeWidth: Number(n.dataset.sw) });
+    }
     if (tag === 'img' && n.dataset.mask) {
       const [px, py] = cs.objectPosition.split(' ').map((v) => parseFloat(v));
       const src = n.getAttribute('src') ?? '';

@@ -1,6 +1,6 @@
 /**
  * Types de publication proposés par la « Nouvelle publication guidée » :
- * les 15 modèles de templates/index.js, rangés par catégorie avec une phrase d'aide.
+ * les 18 modèles de templates/index.js, rangés par catégorie avec une phrase d'aide.
  */
 import { templates } from '../../templates/index.js';
 import type { TemplateSize } from './types';

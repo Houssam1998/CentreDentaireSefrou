@@ -1,6 +1,6 @@
 # Instagram & TikTok — Centre Dentaire Sefrou
 
-Le **Studio** permet de créer librement, comme dans Canva, les publications de **@centredentairesefrou** (Instagram) et **@centre.dentaire.sefrou** (TikTok). Il garde la charte « Lumière & lignes d'or », les 15 modèles (dont 2 flyers à imprimer) et les 18 publications déjà rédigées. Ce dossier contient aussi l'outro animé des reels.
+Le **Studio** permet de créer librement, comme dans Canva, les publications de **@centredentairesefrou** (Instagram) et **@centre.dentaire.sefrou** (TikTok). Il garde la charte « Lumière & lignes d'or », les 18 modèles (dont 2 flyers, 1 dossier cartonné et 2 enveloppes à imprimer) et les 18 publications déjà rédigées. Ce dossier contient aussi l'outro animé des reels.
 
 ## Ouvrir le Studio
 
@@ -37,10 +37,20 @@ Les textes des occasions sont dans `templates/occasions.js`. **Les textes arabes
 ### Flyers à imprimer (A5 / A4)
 
 Dans **Mes créations**, cliquez sur **« Flyer A5 / A4 »**, puis choisissez dans « Imprimés » :
-- **Flyer du cabinet** : le prototype d'origine du docteur (losanges, brun et sable), complété ;
+- **Flyer du cabinet** : le prototype d'origine du docteur (losanges), complété, avec le nouveau logo et **6 combinaisons de couleurs** (champ « Couleurs ») mêlant le marron et les couleurs du site ; la **F** est celle retenue ;
 - **Flyer « Lumière & lignes d'or »** : la version dans la charte, avec la photo du docteur.
 
 Tout est modifiable. Le PNG téléchargé mesure 2480 × 3508 px (A4 en 300 ppp, donc aussi un A5). Le bouton ▣ en bas affiche une marge de sécurité de 5 mm. Le fichier n'a pas de **fond perdu** : si l'imprimeur en demande un, il faut l'ajouter. Le QR code mène à la page Dentisto : testez-le sur une épreuve papier. Avant impression : relecture des textes (surtout l'arabe) par le Dr El Omari, et accord de l'Ordre pour la distribution.
+
+### Dossier cartonné A4 (chemise, porte-documents)
+
+Dans **Mes créations**, cliquez sur **« Dossier A4 »**, puis choisissez l'un des 4 modèles, dans le style de la carte de visite : **1 · Carte de visite** (retenu), **2 · Filet**, **3 · Marron**, **4 · Vague**.
+
+La page est l'**extérieur à plat** : dos à gauche, pli de 5 mm au milieu, couverture à droite. Elle mesure 451 × 316 mm : format fini 445 × 310 mm, plus 3 mm de fond perdu. Le PNG sort en 300 ppp ; le bouton ▣ affiche le trait de coupe et les deux plis. L'intérieur, le rabat et la poche ne sont pas dessinés : demandez son **gabarit** à l'imprimeur et laissez l'intérieur uni. Les couleurs sont en RVB (marron `#52463a`, crème `#fff9ed`) : l'imprimeur les convertit, demandez une épreuve.
+
+### Enveloppes blanches (110 × 220 et A4)
+
+Dans **Mes créations**, cliquez sur **« Enveloppe 110 × 220 »** ou **« Enveloppe A4 (229 × 324) »**. Trois modèles chacune : **1 · Logo** (retenu : logo au centre, coordonnées sur deux lignes en bas), **2 · Filet**, **3 · Bande**. Seul le recto est dessiné, en marron sur blanc. Rien ne touche les bords : pas besoin de fond perdu. Le PNG sort en 300 ppp ; le bouton ▣ affiche une marge de 5 mm.
 
 ### Assistant IA (Claude)
 
@@ -65,7 +75,7 @@ L'assistant fonctionne dans le Studio en ligne et en local avec `npm run ig:clou
 - **Pages** (en bas) : ajouter, dupliquer, réordonner en glissant. C'est ainsi qu'on fait un carrousel.
 - **Calques** : ordre des éléments, masquer, verrouiller.
 - **Inspecteur** (à droite) : position exacte, alignement, police, couleurs, forme du cadre photo, halo lumineux…
-- **Format** : publication 4:5, story/reel 9:16, carré ou flyer A5 / A4. Le bouton ▣ en bas affiche la zone visible sur la grille du profil.
+- **Format** : publication 4:5, story/reel 9:16, carré, flyer A5 / A4, dossier A4 ou enveloppe. Le bouton ▣ en bas affiche la zone visible sur la grille du profil.
 - **Légende** : texte FR + darija et hashtags, avec un bouton pour tout copier.
 - **Enregistrer comme modèle** (inspecteur, quand rien n'est sélectionné) : la page rejoint « Mes modèles ».
 
@@ -89,6 +99,8 @@ L'assistant fonctionne dans le Studio en ligne et en local avec `npm run ig:clou
 |---|---|---|
 | Logo vectoriel (repère, nom AR, nom FR) | tracé depuis le logo du cabinet | `brand/logo-*.svg` |
 | Palette ivoire, grège, sarcelle, or | site web + mur de l'accueil | `brand/brand.css`, `studio/tokens.css` |
+| Logo complet amélioré (flyer, Éléments → Motifs) | tracé de `assets/logo.pdf` | `brand/logo-complet.svg` |
+| Grandes lignes du logo (dossier, Éléments → Motifs) | axes des lignes de `assets/logo.pdf` | `brand/logo-lignes.svg` |
 | Arches lumineuses | panneaux rétro-éclairés de l'accueil | `brand/motifs.js` |
 | Lignes d'or | ondulations du logo | `brand/motifs.js` → `waves()` |
 | Polices | Cormorant Garamond, Inter, Noto Kufi/Naskh Arabic, Aref Ruqaa | `brand/brand.css` |
@@ -170,8 +182,8 @@ studio/
   panels/     panneaux de gauche (Modèles, Éléments, Texte, Photos, Marque, Calques, Assistant IA)
   chrome/     barre du haut, barre contextuelle, inspecteur, pages, fenêtres, publication guidée (NewPostWizard)
   export/     PNG, ZIP, fichier projet, vérifications
-templates/    les 15 modèles (HTML) — sources de l'importateur et de npm run ig:render ; occasions.js = fêtes et textes,
-              flyers.js = les 2 flyers, qr.js = QR code
+templates/    les 18 modèles (HTML) — sources de l'importateur et de npm run ig:render ; occasions.js = fêtes et textes,
+              flyers.js = les 2 flyers, dossier.js = dossier cartonné, enveloppe.js = enveloppes, qr.js = QR code
 posts/        les 18 publications prêtes (textes, légendes, dates)
 reel/         outro animé (GSAP)
 worker/       Worker Cloudflare : API de l'espace d'équipe (D1), vérification Access, migrations SQL,
@@ -194,6 +206,6 @@ L'éditeur est en HTML (pas en canvas), ce qui garde la mise en forme arabe du n
 - [ ] **Avis patient** : accord de l'Ordre (un témoignage peut être assimilé à de la publicité).
 - [ ] **Repères de localisation** réels, vérifiés sur place.
 - [ ] Dates du **Ramadan** et des Aïds selon l'observation du croissant.
-- [ ] Textes arabes et français des flyers (`templates/flyers.js`), relus par le Dr El Omari.
+- [ ] Textes arabes et français des flyers, du dossier et des enveloppes (`templates/flyers.js`, `templates/dossier.js`, `templates/enveloppe.js`), relus par le Dr El Omari.
 - [ ] Textes arabes et darija des occasions (`templates/occasions.js`), relus par le Dr El Omari.
 - [ ] Validation médicale des textes par le Dr Omari.

@@ -143,8 +143,8 @@ export function Artboard() {
 /** Zone visible sur la grille du profil Instagram (recadrage 3:4) ; pour un flyer, marge d'impression. */
 function safeRect(format: keyof typeof FORMATS): React.CSSProperties {
   const { w, h, print } = FORMATS[format];
-  // Imprimé : 5 mm de marge sur un A5 (148 mm de large)
-  const m = Math.round((w * 5) / 148);
+  // Flyer : 5 mm de marge sur un A5 (148 mm de large) ; dossier : trait de coupe (3 mm de fond perdu) ; enveloppe : 5 mm
+  const m = format === 'dossier' ? 12 : format.startsWith('env') ? 40 : Math.round((w * 5) / 148);
   if (print) return { left: m, top: m, width: w - 2 * m, height: h - 2 * m };
   const cw = Math.min(w, (h * 3) / 4), ch = Math.min(h, (w * 4) / 3);
   return { left: (w - cw) / 2, top: (h - ch) / 2, width: cw, height: ch };
@@ -153,6 +153,8 @@ function safeZone(format: keyof typeof FORMATS): React.CSSProperties[] {
   const r = safeRect(format) as { left: number; top: number; width: number; height: number };
   const { w, h } = FORMATS[format];
   const out: React.CSSProperties[] = [];
+  // Dossier : les deux plis du dos (5 mm)
+  if (format === 'dossier') out.push({ left: 892, top: 0, width: 0, height: h }, { left: 912, top: 0, width: 0, height: h });
   if (r.left > 0) out.push({ left: r.left, top: 0, width: 0, height: h }, { left: r.left + r.width, top: 0, width: 0, height: h });
   if (r.top > 0) out.push({ left: 0, top: r.top, width: w, height: 0 }, { left: 0, top: r.top + r.height, width: w, height: 0 });
   return out;

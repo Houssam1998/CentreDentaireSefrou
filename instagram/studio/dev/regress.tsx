@@ -18,7 +18,7 @@ declare global {
 
 const q = new URLSearchParams(location.search);
 const template = q.get('template');
-const post = template ? { id: template, template } : posts.find((p: { id: string }) => p.id === q.get('post'));
+const post = template ? { ...Object.fromEntries(q), id: template, template } : posts.find((p: { id: string }) => p.id === q.get('post'));
 const out = document.getElementById('out')!;
 
 (async () => {

@@ -61,7 +61,7 @@ try {
   const nextCards = await page.locator('.wiz-occ').count();
   const types = await page.locator('.wiz-type').count();
   ok('prochaines occasions dans l’assistant', nextCards === 3, `${nextCards} cartes`);
-  ok('les 15 types de publication', types === 15, `${types} types`);
+  ok('les 18 types de publication', types === 18, `${types} types`);
   await page.screenshot({ path: resolve(out, 'wiz-1-types.png') });
 
   // 3. Étape 2 : Fête → Aïd al-Adha
@@ -162,7 +162,43 @@ try {
     ok(`${t} : PNG A4 en 300 ppp`, png.width === 2480 && Math.abs(png.height - 3508) <= 1, `${png.width} × ${png.height}`);
   }
 
-  // 11. Petit écran (tablette)
+  // 11. Dossier cartonné : choix du modèle, page à plat, export en 300 ppp
+  await page.click('.topbar button:has-text("Mes créations")');
+  await page.click('.modal button:has-text("Dossier A4")');
+  await page.click('.wiz-type[data-template="dossier"]');
+  await page.selectOption('select[name="style"]', 'marron');
+  await page.screenshot({ path: resolve(out, 'wiz-dossier-form.png') });
+  await page.click('.wiz-preview button:has-text("Créer la publication")');
+  await page.waitForSelector('.modal', { state: 'detached' });
+  await page.waitForFunction(() => document.querySelectorAll('.workspace .ig.free .el').length > 12);
+  s = await state();
+  ok('dossier : format et modèle choisis', s.format === 'dossier' && s.source?.data.style === 'marron' && has(s.texts, 'Votre dossier dentaire'));
+  await page.screenshot({ path: resolve(out, 'wiz-dossier.png') });
+  await page.click('.topbar button:has-text("Télécharger")');
+  const [dd] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.click('.menu button:has-text("Cette page")')]);
+  await dd.saveAs(resolve(out, 'dossier-export.png'));
+  const dp = PNG.sync.read(await readFile(resolve(out, 'dossier-export.png')));
+  ok('dossier : PNG 451 × 316 mm en 300 ppp', Math.abs(dp.width - 5327) <= 1 && Math.abs(dp.height - 3732) <= 1, `${dp.width} × ${dp.height}`);
+
+  // 12. Enveloppes : format, textes, export en 300 ppp
+  for (const [t, f, label, W, H] of [['enveloppedl', 'envdl', 'Enveloppe 110', 2598, 1299], ['enveloppea4', 'enva4', 'Enveloppe A4', 2705, 3827]]) {
+    await page.click('.topbar button:has-text("Mes créations")');
+    await page.click(`.modal button:has-text("${label}")`);
+    await page.click(`.wiz-type[data-template="${t}"]`);
+    await page.click('.wiz-preview button:has-text("Créer la publication")');
+    await page.waitForSelector('.modal', { state: 'detached' });
+    await page.waitForFunction(() => document.querySelectorAll('.workspace .ig.free .el').length === 3);
+    s = await state();
+    ok(`${t} : format et textes`, s.format === f && s.source?.template === t && has(s.texts, 'Derb El Miter'));
+    await page.screenshot({ path: resolve(out, `wiz-${t}.png`) });
+    await page.click('.topbar button:has-text("Télécharger")');
+    const [de] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.click('.menu button:has-text("Cette page")')]);
+    await de.saveAs(resolve(out, `${t}.png`));
+    const ep = PNG.sync.read(await readFile(resolve(out, `${t}.png`)));
+    ok(`${t} : PNG en 300 ppp`, Math.abs(ep.width - W) <= 1 && Math.abs(ep.height - H) <= 1, `${ep.width} × ${ep.height}`);
+  }
+
+  // 13. Petit écran (tablette)
   await page.setViewportSize({ width: 820, height: 1000 });
   await page.click('[data-guided]');
   await page.click('.wiz-type[data-template="fete"]');

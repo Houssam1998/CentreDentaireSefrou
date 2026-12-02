@@ -1,0 +1,12 @@
+/* Dossier cartonné A4 (templates/dossier.js). 4 px = 1 mm : 14 px = 10 points environ. */
+.ds-lines { overflow: hidden; }
+.ds-lines svg, .ds-logo svg, .ds-qr svg { display: block; width: 100%; height: 100%; }
+.ds-h { font: 300 46px/1.25 var(--sans); letter-spacing: -0.01em; }
+.ds-har { font: 500 32px/1.6 var(--kufi); direction: rtl; }
+.ds-dr { font: 650 23px/1.3 var(--sans); white-space: nowrap; }
+.ds-t { font: 350 20px/1.4 var(--sans); white-space: nowrap; }
+.ds-ar { font: 500 19px/1.5 var(--kufi); direction: rtl; white-space: nowrap; }
+.ds-s { font: 400 16px/1.4 var(--sans); white-space: nowrap; }
+.ds-name-ar { font: 700 25px/1.5 var(--kufi); direction: rtl; white-space: nowrap; }
+.ds-name { font: 350 23px/1.4 var(--sans); white-space: nowrap; }
+.ds-qr .qr { width: 120px; height: 120px; padding: 7.45px; background: #fff; border-radius: 9.1px; color: #14202b; }

@@ -1,6 +1,7 @@
 /**
  * Modèles de publication.
- * Chaque modèle déclare : label (nom affiché), size ('post' 1080×1350, 'tall' 1080×1920 ou 'flyer' 1080×1528),
+ * Chaque modèle déclare : label (nom affiché), size ('post' 1080×1350, 'tall' 1080×1920, 'flyer' 1080×1528, 'dossier' 1804×1264,
+ * 'envdl' 1760×880 ou 'enva4' 1832×2592),
  * fields (champs du formulaire du Studio), defaults (contenu d'exemple), render(d) → HTML.
  *
  * Mise en forme dans les champs : **gras**, *accent* (italique coloré), retour à la ligne = nouvelle ligne.
@@ -12,6 +13,8 @@ import { photoUrl } from '../brand/photos.js';
 import { md, rows, icon, head, badge, foot, frame, cornerWaves } from './parts.js';
 import { qr } from './qr.js';
 import { flyers } from './flyers.js';
+import { dossiers } from './dossier.js';
+import { enveloppes } from './enveloppe.js';
 import { OCCASIONS, OCCASION_OPTIONS, upcomingYear } from './occasions.js';
 
 const TONES = { light: 'Clair (ivoire)', greige: 'Grège (mur du cabinet)', night: 'Soirée (sombre)' };
@@ -422,7 +425,7 @@ const reelcover = {
   },
 };
 
-export const templates = { annonce, conseil, liste, comparatif, vraifaux, horaires, localisation, fete, avis, soins, couverture, contact, reelcover, ...flyers };
+export const templates = { annonce, conseil, liste, comparatif, vraifaux, horaires, localisation, fete, avis, soins, couverture, contact, reelcover, ...flyers, ...dossiers, ...enveloppes };
 export { qr };
 
 /** Rend une slide : modèle + valeurs par défaut + données saisies. */

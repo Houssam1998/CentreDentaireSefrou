@@ -61,6 +61,9 @@ export const CATEGORIES: PostCategory[] = [
     types: [
       { template: 'flyer', title: 'Flyer du cabinet', help: 'Le flyer d’origine, complété. À imprimer en A5 ou A4.' },
       { template: 'flyerlumiere', title: 'Flyer « Lumière & lignes d’or »', help: 'Le flyer dans la charte du cabinet, avec ses photos. À imprimer en A5 ou A4.' },
+      { template: 'dossier', title: 'Dossier cartonné A4', help: 'Chemise ou porte-documents pour les patients, dans le style de la carte de visite (4 modèles).' },
+      { template: 'enveloppedl', title: 'Enveloppe 110 × 220', help: 'Enveloppe blanche, logo et coordonnées marron (3 modèles).' },
+      { template: 'enveloppea4', title: 'Enveloppe A4', help: 'Enveloppe blanche 229 × 324 mm, pour un A4 non plié (3 modèles).' },
     ],
   },
 ];

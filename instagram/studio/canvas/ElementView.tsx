@@ -8,7 +8,7 @@ import { css } from '../model/tokens';
 import { componentHtml } from '../model/components';
 import { useImageUrl } from '../store/assets';
 import { clipPath } from '../../brand/shapes.js';
-import { icons, waves, flag, yaz, crescent, lantern, stars, logo } from '../../brand/motifs.js';
+import { icons, logoLines, waves, flag, yaz, crescent, lantern, stars, logo } from '../../brand/motifs.js';
 
 export const FONT: Record<FontKey, string> = {
   serif: 'var(--serif)',
@@ -44,7 +44,7 @@ export const PageView = memo(function PageView({ page, format, editingId, onComm
   const style: CSSProperties = { width: w, height: h };
   if (bg.kind === 'color' && bg.color) style.background = bg.color;
   return (
-    <div className={`ig free ${className}`} data-tone={page.tone} data-size={format === 'story' ? 'tall' : format === 'flyer' ? 'flyer' : 'post'} style={style} data-page={page.id}>
+    <div className={`ig free ${className}`} data-tone={page.tone} data-size={format === 'story' ? 'tall' : FORMATS[format].print ? format : 'post'} style={style} data-page={page.id}>
       {bg.kind === 'image' && bg.image ? <BgImage src={bg.image} overlay={bg.overlay ?? 0.35} /> : null}
       {page.elements.map((el) =>
         el.hidden ? null : (
@@ -224,6 +224,8 @@ function motifSvg(el: MotifEl): string {
     case 'lantern': return lantern;
     case 'stars': return stars(p.n ?? 5);
     case 'mark': return logo.mark;
+    case 'logo': return logo.full;
+    case 'lignes': return logoLines([p.vx ?? 277, p.vy ?? -3, p.vw ?? 720, p.vh ?? 752], el.strokeWidth ?? 6);
     case 'svg': return el.svg ?? '';
   }
 }

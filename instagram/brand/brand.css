@@ -64,6 +64,9 @@
 .ig *, .ig *::before, .ig *::after { box-sizing: border-box; }
 .ig[data-size='tall'] { height: 1920px; padding-top: 220px; }
 .ig[data-size='flyer'] { height: 1528px; }
+.ig[data-size='dossier'] { width: 1804px; height: 1264px; }
+.ig[data-size='envdl'] { width: 1760px; height: 880px; }
+.ig[data-size='enva4'] { width: 1832px; height: 2592px; }
 
 /* Ton sombre : soirée au cabinet, lignes d'or lumineuses */
 .ig[data-tone='night'] {

@@ -119,7 +119,7 @@ function ExportMenu() {
           return (
             <div className="menu">
               <button type="button" onClick={() => { close(); guarded(() => downloadPage(useEditor.getState().project, idx)); }}>
-                <strong>Cette page (PNG)</strong><small>{Math.round(FORMATS[s.project.format].w * exportRatio(s.project.format))} × {Math.round(FORMATS[s.project.format].h * exportRatio(s.project.format))} px, {FORMATS[s.project.format].print ? 'pour l’impression (A4 en 300 ppp)' : 'prête pour Instagram'}</small>
+                <strong>Cette page (PNG)</strong><small>{Math.round(FORMATS[s.project.format].w * exportRatio(s.project.format))} × {Math.round(FORMATS[s.project.format].h * exportRatio(s.project.format))} px, {FORMATS[s.project.format].print ? `pour l’impression (${FORMATS[s.project.format].print!.note})` : 'prête pour Instagram'}</small>
               </button>
               <button type="button" onClick={() => { close(); guarded(() => downloadAllZip(useEditor.getState().project, (i, n) => useEditor.getState().setStatus(`Image ${i}/${n}…`))); }}>
                 <strong>Toutes les pages (ZIP)</strong><small>{s.project.pages.length} image(s), pour un carrousel</small>

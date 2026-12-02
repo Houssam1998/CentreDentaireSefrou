@@ -5,7 +5,7 @@
 import { create } from 'zustand';
 
 export interface RemoteMeta {
-  id: string; name: string; format: 'post' | 'story' | 'square' | 'flyer'; pages: number; version: number;
+  id: string; name: string; format: 'post' | 'story' | 'square' | 'flyer' | 'dossier' | 'envdl' | 'enva4'; pages: number; version: number;
   createdAt: number; createdBy: string; updatedAt: number; updatedBy: string; deletedAt: number | null; deletedBy: string | null;
 }
 

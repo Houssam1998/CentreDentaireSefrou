@@ -5,8 +5,15 @@
 import markSvg from './logo-mark.svg?raw';
 import arSvg from './logo-ar.svg?raw';
 import frSvg from './logo-fr.svg?raw';
+import linesSvg from './logo-lignes.svg?raw'; // axes des lignes du logo : traits fins, épaisseur réglable
+import fullSvg from './logo-complet.svg?raw'; // logo amélioré (repère + noms), tiré de assets/logo.pdf
 
-export const logo = { mark: markSvg, ar: arSvg, fr: frSvg };
+export const logo = { mark: markSvg, ar: arSvg, fr: frSvg, full: fullSvg };
+
+/** Lignes du logo recadrées : view = [x, y, largeur, hauteur] dans le dessin, width = épaisseur (mêmes unités). */
+export const logoLines = (view = [277, -3, 720, 752], width = 6) => linesSvg
+  .replace(/viewBox="[^"]*"/, `viewBox="${view.join(' ')}" preserveAspectRatio="xMidYMid slice"`)
+  .replace(/stroke-width="[^"]*"/, `stroke-width="${width}"`);
 
 /**
  * « Lignes d'or » : faisceau de courbes parallèles qui ondulent comme les lignes du logo.
@@ -88,6 +95,7 @@ export const icons = {
   toothAligner: ic('<path d="M15 7c-4.500 0-8 3.500-8 9 0 4 1.600 7 2.600 10.500 1 4 1.600 14.500 5.400 14.500 2.600 0 3.200-6 4.800-9.200.8-1.600 2-2.300 3.200-2.300s2.400.7 3.200 2.300c1.600 3.200 2.200 9.200 4.800 9.200 3.800 0 4.400-10.500 5.400-14.500 1-3.500 2.600-6.500 2.600-10.500 0-5.500-3.500-9-8-9-3.200 0-5 1.600-8 1.600S18.200 7 15 7z"/><path d="M3.500 20.500c3.500 3.400 7 2.600 10 1.600 3.300-1 6.200-1 9.500.6 3.300-1.600 6.200-1.600 9.500-.6 3 1 6.500 1.800 10-1.600" stroke-width="2" stroke-dasharray="3 4"/>'),
   toothBrush: ic('<path d="M13.500 33.500c-1-3-1.300-5.200-1.900-7.200C10.600 22.800 9 20 9 16c0-5.500 3.500-9 8-9 3.200 0 5 1.600 8 1.600S29.800 7 33 7c2 0 3.600.7 4.900 1.800"/><path d="M33.500 24.500c-.8 3.500-1 16.500-4.800 16.500-2 0-2.700-3.600-3.700-6.800"/><path d="M6 41.500 34.500 13l4.200 4.200L10.200 45.700a3 3 0 0 1-4.200-4.200z"/><path d="M36.500 11l3.500-3.500M39 13.500l3.500-3.500M41.200 16l3.300-3.300" stroke-width="2"/>'),
   toothSparkle: ic('<path d="M36.500 15.500c0-5-3.300-8.500-7.700-8.500-3.200 0-5 1.600-8 1.600S16 7 12.800 7c-4.500 0-8 3.500-8 9 0 4 1.600 7 2.600 10.500 1 4 1.600 14.500 5.400 14.500 2.600 0 3.200-6 4.800-9.200.8-1.600 2-2.300 3.200-2.300s2.400.7 3.200 2.300c1.600 3.200 2.200 9.200 4.800 9.200 2.200 0 3.300-3.600 4-7.500"/><path d="M37.500 18c1 5 2.500 6.500 7.500 7.500-5 1-6.500 2.500-7.500 7.500-1-5-2.500-6.500-7.500-7.500 5-1 6.500-2.500 7.500-7.500z"/><path d="M13 15.500c-1.800.6-2.600 2-2.400 4" stroke-width="2"/>'),
+  toothSurgery: ic('<path d="M16 37.5c-.8 1.700-1.800 2.500-3.300 2.500-3.800 0-4.400-10.500-5.400-14.500-1-3.500-2.600-6.500-2.600-10.500 0-5.500 3.500-9 8-9 3 0 4.900 1.600 7.800 1.600S25.300 6 28.500 6c4.200 0 7.300 3 7.800 7.500"/><path d="M44 20.500 31.500 33l-4.200-4.200L39.800 16.300a3 3 0 0 1 4.200 4.200z"/><path d="M27.300 28.800 18.500 43.500c5.500-.6 10-4 13-10.500z"/>'),
   bulb: ic('<path d="M17 30c-4-3-6-7-6-11a13 13 0 0 1 26 0c0 4-2 8-6 11v5H17z"/><path d="M19 41h10"/>'),
 };
 

@@ -1,5 +1,7 @@
 /* Mise en page propre à chaque modèle (la charte commune est dans brand/brand.css). */
 @import './flyers.css';
+@import './dossier.css';
+@import './enveloppe.css';
 .ar { font-family: var(--naskh); direction: rtl; unicode-bidi: isolate; }
 
 /* ---------- Annonce ---------- */

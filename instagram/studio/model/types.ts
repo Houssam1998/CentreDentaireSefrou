@@ -4,21 +4,26 @@
  */
 
 export type Tone = 'light' | 'greige' | 'night';
-export type Format = 'post' | 'story' | 'square' | 'flyer';
+export type Format = 'post' | 'story' | 'square' | 'flyer' | 'dossier' | 'envdl' | 'enva4';
 
-export const FORMATS: Record<Format, { w: number; h: number; label: string; print?: boolean }> = {
+export const FORMATS: Record<Format, { w: number; h: number; label: string; print?: { ratio: number; note: string } }> = {
   post: { w: 1080, h: 1350, label: 'Publication 4:5' },
   story: { w: 1080, h: 1920, label: 'Story / Reel 9:16' },
   square: { w: 1080, h: 1080, label: 'Carré 1:1' },
-  flyer: { w: 1080, h: 1528, label: 'Flyer A5 / A4', print: true },
+  flyer: { w: 1080, h: 1528, label: 'Flyer A5 / A4', print: { ratio: 2480 / 1080, note: 'A4 en 300 ppp' } },
+  // Extérieur à plat d'une chemise A4, 4 px = 1 mm, 3 mm de fond perdu compris
+  dossier: { w: 1804, h: 1264, label: 'Dossier A4 (chemise)', print: { ratio: 300 / 25.4 / 4, note: 'fond perdu de 3 mm compris, 300 ppp' } },
+  // Enveloppes, 8 px = 1 mm, sans fond perdu
+  envdl: { w: 1760, h: 880, label: 'Enveloppe 110 × 220', print: { ratio: 300 / 25.4 / 8, note: '300 ppp' } },
+  enva4: { w: 1832, h: 2592, label: 'Enveloppe A4 (229 × 324)', print: { ratio: 300 / 25.4 / 8, note: '300 ppp' } },
 };
 
-/** Agrandissement à l'export : un flyer sort à la taille d'un A4 en 300 points par pouce. */
-export const exportRatio = (f: Format) => (FORMATS[f].print ? 2480 / FORMATS[f].w : 1);
+/** Agrandissement à l'export : les imprimés sortent en 300 points par pouce. */
+export const exportRatio = (f: Format) => FORMATS[f].print?.ratio ?? 1;
 
 /** Taille déclarée par un modèle (templates/index.js) → format de la création. */
-export type TemplateSize = 'post' | 'tall' | 'flyer';
-export const SIZE_FORMAT: Record<TemplateSize, Format> = { post: 'post', tall: 'story', flyer: 'flyer' };
+export type TemplateSize = 'post' | 'tall' | 'flyer' | 'dossier' | 'envdl' | 'enva4';
+export const SIZE_FORMAT: Record<TemplateSize, Format> = { post: 'post', tall: 'story', flyer: 'flyer', dossier: 'dossier', envdl: 'envdl', enva4: 'enva4' };
 
 /** Jeton de couleur (voir tokens.ts) ou couleur CSS libre (#hex, rgb…). */
 export type Color = string;
@@ -98,7 +103,7 @@ export interface IconEl extends Base {
   stroke?: number;
 }
 
-export type MotifKind = 'waves' | 'flag' | 'yaz' | 'crescent' | 'lantern' | 'stars' | 'mark' | 'svg';
+export type MotifKind = 'waves' | 'flag' | 'yaz' | 'crescent' | 'lantern' | 'stars' | 'mark' | 'logo' | 'lignes' | 'svg';
 
 export interface MotifEl extends Base {
   type: 'motif';

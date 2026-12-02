@@ -118,11 +118,11 @@ export const SlideThumb = memo(function SlideThumb({ slide, width = 128, eager =
     return () => io.disconnect();
   }, [eager]);
   const size = (templates as Record<string, { size: string }>)[slide.template as string]?.size as TemplateSize | undefined;
-  const H = FORMATS[SIZE_FORMAT[size ?? 'post']].h;
-  const s = width / 1080;
+  const { w: W, h: H } = FORMATS[SIZE_FORMAT[size ?? 'post']];
+  const s = width / W;
   return (
     <div ref={ref} className="thumb" style={{ width, height: H * s }}>
-      {show ? <div style={{ transform: `scale(${s})`, transformOrigin: '0 0', width: 1080, height: H }} dangerouslySetInnerHTML={{ __html: renderSlide(slide) }} /> : null}
+      {show ? <div style={{ transform: `scale(${s})`, transformOrigin: '0 0', width: W, height: H }} dangerouslySetInnerHTML={{ __html: renderSlide(slide) }} /> : null}
     </div>
   );
 });
@@ -183,7 +183,7 @@ function TemplatesPanel() {
           {Object.entries(templates as Record<string, { label: string; size: string }>).map(([k, t]) => (
             <button key={k} type="button" className={`tpl-btn${SIZE_FORMAT[t.size as TemplateSize] !== format && !(t.size === 'post' && format === 'square') ? ' other-format' : ''}`} onClick={() => run(() => applySlides([{ template: k }]))} title={t.label}>
               <SlideThumb slide={{ template: k }} />
-              <span className="tile-l">{t.label}{t.size === 'tall' ? ' · story' : t.size === 'flyer' ? ' · A5 / A4' : ''}</span>
+              <span className="tile-l">{t.label}{t.size === 'tall' ? ' · story' : t.size === 'flyer' ? ' · A5 / A4' : t.size === 'dossier' ? ' · à plat' : t.size.startsWith('env') ? ' · à imprimer' : ''}</span>
             </button>
           ))}
         </div>

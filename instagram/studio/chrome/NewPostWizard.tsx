@@ -168,7 +168,7 @@ function TypeStep({ onChoose }: { onChoose: (template: string, occasion?: string
                   <span>
                     <strong>{t.title}</strong>
                     <small>{t.help}</small>
-                    {own !== format && !(own === 'post' && format === 'square') ? <small className="wiz-warn">Format {own === 'story' ? 'story' : own === 'flyer' ? 'flyer' : 'publication'}</small> : null}
+                    {own !== format && !(own === 'post' && format === 'square') ? <small className="wiz-warn">Format {own === 'story' ? 'story' : own === 'flyer' ? 'flyer' : own === 'dossier' ? 'dossier' : own.startsWith('env') ? 'enveloppe' : 'publication'}</small> : null}
                   </span>
                 </button>
               );

@@ -33,7 +33,7 @@ export function PagesStrip() {
       </DndContext>
       <button type="button" className="add-page" onClick={() => st.addPage()} title="Ajouter une page vide"><Icon name="plus" size={22} /></button>
       </div>
-      <IconButton icon="safe" label={format === 'flyer' ? 'Marge de sécurité pour l’impression' : 'Zone visible sur la grille du profil'} active={showSafe} onClick={st.toggleSafe} size={18} />
+      <IconButton icon="safe" label={format === 'flyer' || format.startsWith('env') ? 'Marge de sécurité pour l’impression' : format === 'dossier' ? 'Trait de coupe (fond perdu de 3 mm)' : 'Zone visible sur la grille du profil'} active={showSafe} onClick={st.toggleSafe} size={18} />
       <div className="zoom">
         <IconButton icon="minus" label="Dézoomer" onClick={() => st.setZoom(Math.max(0.1, (zoom || fitZoom()) - 0.1))} size={16} />
         <button type="button" className="zoom-v" onClick={() => st.setZoom(0)} title="Ajuster à l’écran">{zoom ? `${Math.round(zoom * 100)} %` : 'Ajusté'}</button>
