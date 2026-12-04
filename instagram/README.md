@@ -1,6 +1,6 @@
 # Instagram & TikTok — Centre Dentaire Sefrou
 
-Le **Studio** permet de créer librement, comme dans Canva, les publications de **@centredentairesefrou** (Instagram) et **@centre.dentaire.sefrou** (TikTok). Il garde la charte « Lumière & lignes d'or », les 18 modèles (dont 2 flyers, 1 dossier cartonné et 2 enveloppes à imprimer) et les 18 publications déjà rédigées. Ce dossier contient aussi l'outro animé des reels.
+Le **Studio** permet de créer librement, comme dans Canva, les publications de **@centredentairesefrou** (Instagram) et **@centre.dentaire.sefrou** (TikTok). Il garde la charte « Lumière & lignes d'or », les 24 modèles (dont 2 flyers, 6 guides patients, 1 dossier cartonné et 2 enveloppes à imprimer) et les 18 publications déjà rédigées. Ce dossier contient aussi l'outro animé des reels.
 
 ## Ouvrir le Studio
 
@@ -51,6 +51,17 @@ La page est l'**extérieur à plat** : dos à gauche, pli de 5 mm au milieu, cou
 ### Enveloppes blanches (110 × 220 et A4)
 
 Dans **Mes créations**, cliquez sur **« Enveloppe 110 × 220 »** ou **« Enveloppe A4 (229 × 324) »**. Trois modèles chacune : **1 · Logo** (retenu : logo au centre, coordonnées sur deux lignes en bas), **2 · Filet**, **3 · Bande**. Seul le recto est dessiné, en marron sur blanc. Rien ne touche les bords : pas besoin de fond perdu. Le PNG sort en 300 ppp ; le bouton ▣ affiche une marge de 5 mm.
+
+### Guides patients (A5 recto-verso)
+
+Dans **Mes créations**, cliquez sur **« Flyer A5 / A4 »**, puis choisissez dans « Guides patients » : **après une extraction**, **après un implant**, **après un blanchiment**, **hygiène au quotidien** (à donner après un détartrage ou une consultation), **vivre avec ses aligneurs**, **urgences dentaires**. Le Studio crée le **recto et le verso** ensemble (deux pages).
+
+- Recto : couleur du guide (marron, sarcelle ou bronze, champ « Couleur »), lignes du logo, titre FR + AR.
+- Verso : « À faire » / « À éviter » en français et en arabe. **Toutes les icônes de la 2ᵉ liste sont barrées automatiquement** : aucune barre ne peut manquer. Puis l'encadré « quand appeler le cabinet ».
+- Listes : une ligne par conseil, `icône | texte FR | texte AR` (noms d'icônes : voir `brand/motifs.js`).
+- Impression : PNG A4 en 300 ppp (donc aussi A5), recto puis verso. Les textes s'arrêtent à 5 mm du bord.
+
+Les inspirations du docteur (`flyers_inspiration/`, un autre cabinet) restent hors du dépôt : on n'en reprend ni le style ni les textes.
 
 ### Assistant IA (Claude)
 
@@ -182,8 +193,9 @@ studio/
   panels/     panneaux de gauche (Modèles, Éléments, Texte, Photos, Marque, Calques, Assistant IA)
   chrome/     barre du haut, barre contextuelle, inspecteur, pages, fenêtres, publication guidée (NewPostWizard)
   export/     PNG, ZIP, fichier projet, vérifications
-templates/    les 18 modèles (HTML) — sources de l'importateur et de npm run ig:render ; occasions.js = fêtes et textes,
-              flyers.js = les 2 flyers, dossier.js = dossier cartonné, enveloppe.js = enveloppes, qr.js = QR code
+templates/    les 24 modèles (HTML) — sources de l'importateur et de npm run ig:render ; occasions.js = fêtes et textes,
+              flyers.js = les 2 flyers, dossier.js = dossier cartonné, enveloppe.js = enveloppes,
+              guides.js = guides patients, qr.js = QR code
 posts/        les 18 publications prêtes (textes, légendes, dates)
 reel/         outro animé (GSAP)
 worker/       Worker Cloudflare : API de l'espace d'équipe (D1), vérification Access, migrations SQL,
@@ -207,5 +219,6 @@ L'éditeur est en HTML (pas en canvas), ce qui garde la mise en forme arabe du n
 - [ ] **Repères de localisation** réels, vérifiés sur place.
 - [ ] Dates du **Ramadan** et des Aïds selon l'observation du croissant.
 - [ ] Textes arabes et français des flyers, du dossier et des enveloppes (`templates/flyers.js`, `templates/dossier.js`, `templates/enveloppe.js`), relus par le Dr El Omari.
+- [ ] **Guides patients** (`templates/guides.js`) : contenu médical et textes arabes validés par le Dr El Omari avant impression.
 - [ ] Textes arabes et darija des occasions (`templates/occasions.js`), relus par le Dr El Omari.
 - [ ] Validation médicale des textes par le Dr Omari.

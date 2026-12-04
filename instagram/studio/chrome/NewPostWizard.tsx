@@ -5,7 +5,7 @@
 import { useMemo, useState } from 'react';
 import { create } from 'zustand';
 import { useEditor, blankProject } from '../store/editor';
-import { applySlides, regeneratePage } from '../model/applySlides';
+import { applySlides, regeneratePage, templateSlides } from '../model/applySlides';
 import { CATEGORIES, TEMPLATES, typeOf, type TemplateField } from '../model/postTypes';
 import { upcoming, nextDate, longDate, inDaysLabel, isoDay } from '../model/calendar';
 import { OCCASIONS, occasionFields, usesBig } from '../../templates/occasions.js';
@@ -99,7 +99,7 @@ function Wizard({ init }: { init: WizardInit }) {
         await regeneratePage(template, data);
         if (meta) st.setMeta({ caption: meta.caption, hashtags: meta.hashtags, date: meta.date });
       } else {
-        await applySlides([{ template, ...data }], meta ? { caption: meta.caption, hashtags: meta.hashtags, date: meta.date, name: meta.name } : undefined);
+        await applySlides(templateSlides(template, data), meta ? { caption: meta.caption, hashtags: meta.hashtags, date: meta.date, name: meta.name } : undefined);
       }
       closeWizard();
     } finally {

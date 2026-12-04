@@ -15,6 +15,7 @@ import { qr } from './qr.js';
 import { flyers } from './flyers.js';
 import { dossiers } from './dossier.js';
 import { enveloppes } from './enveloppe.js';
+import { guides } from './guides.js';
 import { OCCASIONS, OCCASION_OPTIONS, upcomingYear } from './occasions.js';
 
 const TONES = { light: 'Clair (ivoire)', greige: 'Grège (mur du cabinet)', night: 'Soirée (sombre)' };
@@ -425,7 +426,7 @@ const reelcover = {
   },
 };
 
-export const templates = { annonce, conseil, liste, comparatif, vraifaux, horaires, localisation, fete, avis, soins, couverture, contact, reelcover, ...flyers, ...dossiers, ...enveloppes };
+export const templates = { annonce, conseil, liste, comparatif, vraifaux, horaires, localisation, fete, avis, soins, couverture, contact, reelcover, ...flyers, ...dossiers, ...enveloppes, ...guides };
 export { qr };
 
 /** Rend une slide : modèle + valeurs par défaut + données saisies. */

@@ -4,7 +4,7 @@ import { DndContext, closestCenter, PointerSensor, useSensor, useSensors, type D
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { useEditor, usePage, currentPage, freshPage, type PanelId } from '../store/editor';
-import { applySlides } from '../model/applySlides';
+import { applySlides, templateSlides } from '../model/applySlides';
 import { upcoming, longDate, inDaysLabel } from '../model/calendar';
 import { openWizard } from '../chrome/NewPostWizard';
 import { AssistantPanel } from './AssistantPanel';
@@ -181,7 +181,7 @@ function TemplatesPanel() {
       <Section title="Modèles" hint={`${Object.keys(templates).length} mises en page`}>
         <div className="grid2">
           {Object.entries(templates as Record<string, { label: string; size: string }>).map(([k, t]) => (
-            <button key={k} type="button" className={`tpl-btn${SIZE_FORMAT[t.size as TemplateSize] !== format && !(t.size === 'post' && format === 'square') ? ' other-format' : ''}`} onClick={() => run(() => applySlides([{ template: k }]))} title={t.label}>
+            <button key={k} type="button" className={`tpl-btn${SIZE_FORMAT[t.size as TemplateSize] !== format && !(t.size === 'post' && format === 'square') ? ' other-format' : ''}`} onClick={() => run(() => applySlides(templateSlides(k)))} title={t.label}>
               <SlideThumb slide={{ template: k }} />
               <span className="tile-l">{t.label}{t.size === 'tall' ? ' · story' : t.size === 'flyer' ? ' · A5 / A4' : t.size === 'dossier' ? ' · à plat' : t.size.startsWith('env') ? ' · à imprimer' : ''}</span>
             </button>

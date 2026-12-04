@@ -4,7 +4,7 @@
  */
 import type { BetaToolResultBlockParam } from '@anthropic-ai/sdk/resources/beta/messages/messages';
 import { useEditor, currentPage } from '../store/editor';
-import { applySlides, regeneratePage } from '../model/applySlides';
+import { applySlides, regeneratePage, templateSlides } from '../model/applySlides';
 import { TEMPLATES } from '../model/postTypes';
 import { nextDate } from '../model/calendar';
 import { sanitizeHtml, plainText } from '../model/sanitize';
@@ -114,7 +114,7 @@ const handlers: Record<string, (input: Obj) => Promise<ToolOutcome> | ToolOutcom
     const { project } = useEditor.getState();
     const otherFormat = SIZE_FORMAT[def.size] !== project.format && !(def.size === 'post' && project.format === 'square') && project.pages.some((p) => p.elements.length);
     if (mode === 'replace_page') await regeneratePage(template, data);
-    else await applySlides([{ template, ...data }]);
+    else await applySlides(templateSlides(template, data));
     const notes = [ignored.length ? `Champs ignorés (inconnus pour ce modèle) : ${ignored.join(', ')}.` : '', otherFormat ? 'Attention : ce modèle n’a pas le format de la création.' : ''].filter(Boolean).join(' ');
     return withPage(`Page ${mode === 'replace_page' ? 'recréée' : 'créée'} avec le modèle « ${template} ». ${notes}`.trim());
   },

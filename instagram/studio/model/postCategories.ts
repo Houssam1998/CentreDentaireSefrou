@@ -56,6 +56,18 @@ export const CATEGORIES: PostCategory[] = [
     ],
   },
   {
+    id: 'guides',
+    title: 'Guides patients',
+    types: [
+      { template: 'guideextraction', title: 'Après une extraction', help: 'Guide A5 recto-verso à remettre après l’extraction.' },
+      { template: 'guideimplant', title: 'Après un implant', help: 'Guide A5 recto-verso à remettre après la pose.' },
+      { template: 'guideblanchiment', title: 'Après un blanchiment', help: 'Guide A5 recto-verso : sensibilité, aliments à éviter 48 h.' },
+      { template: 'guidehygiene', title: 'Hygiène au quotidien', help: 'Guide A5 recto-verso à donner après un détartrage ou une consultation.' },
+      { template: 'guidealigneurs', title: 'Vivre avec ses aligneurs', help: 'Guide A5 recto-verso pour les patients en traitement par aligneurs.' },
+      { template: 'guideurgences', title: 'Urgences dentaires', help: 'Guide A5 recto-verso : les bons réflexes avant de venir.' },
+    ],
+  },
+  {
     id: 'imprimes',
     title: 'Imprimés',
     types: [

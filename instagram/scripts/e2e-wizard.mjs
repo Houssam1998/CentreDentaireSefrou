@@ -61,7 +61,7 @@ try {
   const nextCards = await page.locator('.wiz-occ').count();
   const types = await page.locator('.wiz-type').count();
   ok('prochaines occasions dans l’assistant', nextCards === 3, `${nextCards} cartes`);
-  ok('les 18 types de publication', types === 18, `${types} types`);
+  ok('les 24 types de publication', types === 24, `${types} types`);
   await page.screenshot({ path: resolve(out, 'wiz-1-types.png') });
 
   // 3. Étape 2 : Fête → Aïd al-Adha
@@ -198,7 +198,19 @@ try {
     ok(`${t} : PNG en 300 ppp`, Math.abs(ep.width - W) <= 1 && Math.abs(ep.height - H) <= 1, `${ep.width} × ${ep.height}`);
   }
 
-  // 13. Petit écran (tablette)
+  // 13. Guide patient : recto et verso créés ensemble, au format flyer
+  await page.click('.topbar button:has-text("Mes créations")');
+  await page.click('.modal button:has-text("Flyer A5 / A4")');
+  await page.click('.wiz-type[data-template="guideextraction"]');
+  await page.click('.wiz-preview button:has-text("Créer la publication")');
+  await page.waitForSelector('.modal', { state: 'detached' });
+  await page.waitForTimeout(800);
+  s = await state();
+  const sides = await page.evaluate(async () => (await import('/studio/store/editor.ts')).useEditor.getState().project.pages.map((p) => p.source?.data.side));
+  ok('guide : recto et verso créés', s.format === 'flyer' && s.pages === 2 && sides.join() === 'recto,verso', `${s.pages} page(s), faces ${sides}`);
+  await page.screenshot({ path: resolve(out, 'wiz-guide.png') });
+
+  // 14. Petit écran (tablette)
   await page.setViewportSize({ width: 820, height: 1000 });
   await page.click('[data-guided]');
   await page.click('.wiz-type[data-template="fete"]');

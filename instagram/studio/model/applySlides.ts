@@ -6,6 +6,7 @@
 import { useEditor, currentPage } from '../store/editor';
 import { importSlide } from './importer';
 import type { Page, PageSource, Project } from './types';
+import { TEMPLATES } from './postTypes';
 
 export type Slide = Record<string, unknown> & { template?: string };
 export interface PostMeta {
@@ -30,6 +31,10 @@ export function slideData(slide: Slide): Record<string, string> {
 
 const sourceOf = (slide: Slide): PageSource | undefined =>
   typeof slide.template === 'string' ? { template: slide.template, data: slideData(slide) } : undefined;
+
+/** Slides d'un modèle : une seule, ou plusieurs s'il crée plusieurs pages (recto et verso d'un guide). */
+export const templateSlides = (template: string, data: Record<string, string> = {}): Slide[] =>
+  (TEMPLATES[template]?.pages ?? [{}]).map((p) => ({ template, ...data, ...p }));
 
 /** Rend chaque slide en page d'éléments libres. */
 export async function buildPages(slides: Slide[]) {

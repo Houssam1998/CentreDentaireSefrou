@@ -26,7 +26,8 @@ export function sanitizeHtml(html: string): string {
     }
   };
   walk(tpl.content, out);
-  return out.innerHTML.replace(/(<br>)+$/, '').replace(/&nbsp;/g, ' ');
+  // Espaces insécables de la saisie → espaces normaux, sauf ceux de la typographie : avant « : ; ? ! » et après un nombre (« 30 min »)
+  return out.innerHTML.replace(/(<br>)+$/, '').replace(/&nbsp;(?![:;?!»])/g, (m, i: number, s: string) => (/\d$/.test(s.slice(0, i)) ? m : ' '));
 }
 
 /** Texte brut (pour les noms de calques et les vérifications). */

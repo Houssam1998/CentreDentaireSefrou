@@ -97,7 +97,45 @@ export const icons = {
   toothSparkle: ic('<path d="M36.500 15.500c0-5-3.300-8.500-7.700-8.500-3.200 0-5 1.600-8 1.600S16 7 12.800 7c-4.500 0-8 3.500-8 9 0 4 1.600 7 2.600 10.500 1 4 1.600 14.500 5.400 14.500 2.600 0 3.200-6 4.800-9.200.8-1.600 2-2.300 3.200-2.300s2.400.7 3.200 2.300c1.600 3.200 2.200 9.200 4.800 9.200 2.200 0 3.300-3.600 4-7.500"/><path d="M37.500 18c1 5 2.500 6.500 7.500 7.500-5 1-6.500 2.500-7.500 7.500-1-5-2.500-6.500-7.500-7.500 5-1 6.500-2.500 7.500-7.500z"/><path d="M13 15.500c-1.800.6-2.600 2-2.400 4" stroke-width="2"/>'),
   toothSurgery: ic('<path d="M16 37.5c-.8 1.700-1.800 2.500-3.300 2.500-3.800 0-4.400-10.500-5.400-14.500-1-3.500-2.600-6.500-2.600-10.500 0-5.500 3.500-9 8-9 3 0 4.900 1.600 7.800 1.600S25.300 6 28.500 6c4.200 0 7.300 3 7.800 7.500"/><path d="M44 20.500 31.500 33l-4.200-4.200L39.800 16.300a3 3 0 0 1 4.200 4.200z"/><path d="M27.300 28.800 18.500 43.500c5.500-.6 10-4 13-10.500z"/>'),
   bulb: ic('<path d="M17 30c-4-3-6-7-6-11a13 13 0 0 1 26 0c0 4-2 8-6 11v5H17z"/><path d="M19 41h10"/>'),
+  /* Guides patients (templates/guides.js) */
+  compress: ic('<rect x="8" y="12" width="32" height="24" rx="3"/><path d="M8 20h32M8 28h32M18.7 12v24M29.3 12v24"/>'),
+  cold: ic('<path d="M24 5v38M7.5 14.5l33 19M7.5 33.5l33-19"/><path d="M19 8l5 4 5-4M19 40l5-4 5 4M7 21l6-1-2-6M41 27l-6 1 2 6M7 27l6 1-2 6M41 21l-6-1 2-6"/>'),
+  pills: ic('<g transform="rotate(40 24 24)"><rect x="6" y="16" width="36" height="16" rx="8"/><path d="M24 16v16"/></g>'),
+  bowl: ic('<path d="M7 25h34a17 15 0 0 1-34 0z"/><path d="M16 41h16"/><path d="M17 7c-2 3 2 6 0 10M24 7c-2 3 2 6 0 10M31 7c-2 3 2 6 0 10"/>'),
+  bottle: ic('<path d="M19 5h10v7H19z"/><path d="M18 12h12l4 8v20a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V20z"/><path d="M14 26h20M14 35h20"/>'),
+  cigarette: ic('<rect x="4" y="28" width="34" height="8" rx="1.5"/><path d="M29 28v8"/><path d="M34 9c0 4 4 5 4 9M41 9c0 4 4 5 4 9"/>'),
+  alcohol: ic('<path d="M11 7h26L24 24z"/><path d="M24 24v15M15 41h18M15 11h18"/>'),
+  effort: ic('<path d="M6 19v10M12 14v20M36 14v20M42 19v10M12 24h24"/>'),
+  straw: ic('<path d="M12 18h24l-3 24H15z"/><path d="M27 18l3-12h8"/><path d="M13 26h22"/>'),
+  rinse: ic('<path d="M15 8c5 6 8 10 8 14a8 8 0 0 1-16 0c0-4 3-8 8-14z"/><path d="M33 20c5 6 8 10 8 14a8 8 0 0 1-16 0c0-4 3-8 8-14z"/>'),
+  chili: ic('<path d="M13 17c-6 9-3 21 8 25 9 3 17-1 20-6-9 1-15-3-19-10-2-4-4-8-9-9z"/><path d="M13 17c-1-5 2-9 6-10M9 12c3 2 6 3 9 2"/>'),
+  touch: ic('<path d="M19 27V9a3 3 0 0 1 6 0v13"/><path d="M25 20a3 3 0 0 1 6 0v4"/><path d="M31 22a3 3 0 0 1 6 0v8c0 7-5 13-12 13h-2c-5 0-8-3-11-8l-5-8a3 3 0 0 1 5-3l3 4"/>'),
+  coffee: ic('<path d="M8 19h26v10a12 12 0 0 1-12 12h-2A12 12 0 0 1 8 29z"/><path d="M34 22h3a5 5 0 0 1 0 10h-3"/><path d="M15 6c-2 3 2 5 0 8M21 6c-2 3 2 5 0 8M27 6c-2 3 2 5 0 8"/>'),
+  tomato: ic('<circle cx="24" cy="28" r="15"/><path d="M24 13V7M24 13c-3-3-8-3-11-1M24 13c3-3 8-3 11-1"/>'),
+  temp: ic('<path d="M20 29V9a4 4 0 0 1 8 0v20a8 8 0 1 1-8 0z"/><path d="M24 15v18M33 12h5M33 18h5M33 24h5"/>'),
+  jar: ic('<rect x="10" y="17" width="28" height="25" rx="5"/><path d="M13 9h22v8H13zM16 29h16"/>'),
+  tube: ic('<path d="M13 6h22v5l-4 21H17l-4-21z"/><path d="M13 11h22M19 18h10"/><path d="M19 32h10v5H19zM21 37v4h6v-4"/>'),
+  interdental: ic('<path d="M6 42l35-35"/><path d="M24 18l6 6M28 14l6 6M32 10l6 6M36 6l6 6"/>'),
+  case: ic('<path d="M6 21c0-6 8-11 18-11s18 5 18 11v8c0 5-4 8-8 8H14c-4 0-8-3-8-8z"/><path d="M6 24h15v4h6v-4h15"/>'),
+  napkin: ic('<rect x="8" y="14" width="26" height="26" rx="2"/><path d="M14 14V8h26v26h-6M8 22l26 0"/>'),
+  chewing: ic('<rect x="6" y="11" width="30" height="11" rx="2.5"/><rect x="12" y="26" width="30" height="11" rx="2.5"/><path d="M14 11v11M20 26v11"/>'),
+  milk: ic('<path d="M16 15l4-8h8l4 8v27H16z"/><path d="M16 15h16M16 26h16"/>'),
+  medical: ic('<rect x="8" y="8" width="32" height="32" rx="6"/><path d="M24 16v16M16 24h16"/>'),
+  info: ic('<circle cx="24" cy="24" r="18"/><path d="M24 22v11"/><circle cx="24" cy="15.5" r="1.2" fill="currentColor"/>'),
+  crown: ic('<path d="M10 21c0-7 4-12 9-12 2 0 3 1 5 1s3-1 5-1c5 0 9 5 9 12 0 3-1 6-2 8H12c-1-2-2-5-2-8z"/><path d="M12 34h24M16 39h16"/>'),
 };
+
+/* Variantes de la dent : sensible, expulsée, cassée (même tracé que « tooth ») */
+const toothPath = icons.tooth.match(/<path[^>]*\/>/)[0];
+Object.assign(icons, {
+  toothSensitive: ic(`<g transform="translate(9 10) scale(.62)">${toothPath}</g><path d="M7 10l4 4M41 10l-4 4M5 25h5M43 25h-5"/>`),
+  toothOut: ic(`<g transform="translate(15 4) scale(.62) rotate(18 24 24)">${toothPath}</g><path d="M6 42c4-2 9-2 13 0M7 33l5 2M11 25l4 3"/>`),
+  toothBroken: ic(`${toothPath}<path d="M28 9l-5 7 5 4-4 6"/>`),
+});
+
+/** Interdit : barre diagonale par-dessus une icône (fond = couleur du disque). */
+export const forbid = (color, bg = '#ffffff') =>
+  `<svg class="no" viewBox="0 0 48 48" fill="none" stroke-linecap="round" style="color:${color}"><path d="M10 38 38 10" stroke="${bg}" stroke-width="7"/><path d="M10 38 38 10" stroke="currentColor" stroke-width="2.8"/></svg>`;
 
 /** Drapeau du Maroc : fond rouge, pentagramme vert entrelacé. */
 export function flag(w = 300) {

@@ -41,14 +41,14 @@ try {
   }
   // Imprimés : pas de publication associée, le modèle est comparé à son propre rendu
   await page.setViewportSize({ width: 1832, height: 2592 });
-  for (const t of ['flyer', 'flyerlumiere', ...['carte', 'filet', 'marron', 'vague'].map((s) => `dossier&style=${s}`), ...['dl', 'a4'].flatMap((e) => ['logo', 'filet', 'bande'].map((s) => `enveloppe${e}&style=${s}`))].filter((t) => !filters.length || filters.some((f) => t.startsWith(f)))) {
+  for (const t of ['flyer', 'flyerlumiere', ...['carte', 'filet', 'marron', 'vague'].map((s) => `dossier&style=${s}`), ...['dl', 'a4'].flatMap((e) => ['logo', 'filet', 'bande'].map((s) => `enveloppe${e}&style=${s}`)), ...['extraction', 'implant', 'blanchiment', 'hygiene', 'aligneurs', 'urgences'].flatMap((g) => ['recto', 'verso'].map((f) => `guide${g}&side=${f}`))].filter((t) => !filters.length || filters.some((f) => t.startsWith(f)))) {
     await page.goto(`${base}render.html?template=${t}`);
     await page.waitForFunction(() => window.__ready, null, { timeout: 30000 });
     const ref = await (await page.$('.ig')).screenshot();
     await page.goto(`${base}regress.html?template=${t}`);
     await page.waitForFunction(() => window.__ready, null, { timeout: 30000 });
     if ((await page.evaluate(() => window.__ready)) === 'error') { console.log(`✗ ${t} : erreur d'import`); failed++; continue; }
-    await compare(`${t.replace('&style=', '-')}.png`, ref);
+    await compare(`${t.replace(/&(style|side)=/, '-')}.png`, ref);
   }
 } finally {
   await browser.close();

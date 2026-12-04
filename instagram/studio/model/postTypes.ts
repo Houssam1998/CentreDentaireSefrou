@@ -1,6 +1,6 @@
 /**
  * Types de publication proposés par la « Nouvelle publication guidée » :
- * les 18 modèles de templates/index.js, rangés par catégorie avec une phrase d'aide.
+ * les 24 modèles de templates/index.js, rangés par catégorie avec une phrase d'aide.
  */
 import { templates } from '../../templates/index.js';
 import type { TemplateSize } from './types';
@@ -16,6 +16,8 @@ export interface TemplateDef {
   size: TemplateSize;
   fields: TemplateField[];
   defaults: Record<string, string>;
+  /** Pages créées ensemble (ex. recto et verso d'un guide) : champs propres à chaque page. */
+  pages?: Record<string, string>[];
 }
 
 export const TEMPLATES = templates as unknown as Record<string, TemplateDef>;

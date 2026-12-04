@@ -2,6 +2,7 @@
 @import './flyers.css';
 @import './dossier.css';
 @import './enveloppe.css';
+@import './guides.css';
 .ar { font-family: var(--naskh); direction: rtl; unicode-bidi: isolate; }
 
 /* ---------- Annonce ---------- */
